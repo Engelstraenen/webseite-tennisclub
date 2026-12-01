@@ -6,7 +6,7 @@ S = f'{B}/site'
 idx = open(f'{S}/index.html', encoding='utf-8').read()
 footer = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#start"', 'href="index.html"').replace('href="#bewertungen"', 'href="index.html#bewertungen"')
 consent = re.search(r'<div class="consent".*?</div>\n<div class="toast"[^>]*></div>', idx, re.S).group(0)
-V = '?v=3'
+V = '?v=4'
 
 def head(title, desc):
     return f'''<!doctype html>
@@ -76,6 +76,7 @@ pages['platzbuchung'] = (('Platzbuchung & Preise', 'Plätze online buchen – au
   <ol class="steps">
     <li class="reveal"><span><b>Tag und Stunde wählen</b><br><span class="small">Die Tagesleiste zeigt sofort, wann viel los ist. Wochenende vormittags und werktags ab 17 Uhr sind die beliebtesten Zeiten.</span></span></li>
     <li class="reveal"><span><b>Platz antippen</b><br><span class="small">Plätze 1–2 liegen direkt an der Terrasse, Platz 5 neben dem Kinderfeld, Platz 6 am ruhigsten.</span></span></li>
+    <li class="reveal"><span><b>Verleih dazu</b><br><span class="small">Leihschläger, Bälle oder Ballmaschine per Plus-Knopf – alles liegt bei Ankunft am Tresen bereit.</span></span></li>
     <li class="reveal"><span><b>Bezahlen und Code erhalten</b><br><span class="small">Gäste zahlen per App oder am Bistro-Tresen, der Torcode kommt sofort.</span></span></li>
     <li class="reveal"><span><b>Optional: Tisch nach dem Match</b><br><span class="small">Mit einem Haken ist der Terrassentisch für danach reserviert.</span></span></li>
   </ol>
@@ -85,7 +86,7 @@ pages['platzbuchung'] = (('Platzbuchung & Preise', 'Plätze online buchen – au
   <h2 style="margin:clamp(48px,6vw,90px) 0 12px">Häufige Fragen</h2>
   <div class="faq">
     <details><summary>Brauche ich eine Mitgliedschaft?</summary><p>Nein. Gäste buchen online, zahlen pro Stunde und bekommen den Torcode in die App.</p></details>
-    <details><summary>Kann ich Schläger leihen?</summary><p>Ja, am Bistro-Tresen – Leihschläger und Bälle sind im Gastpreis enthalten.</p></details>
+    <details><summary>Kann ich Schläger leihen?</summary><p>Ja: Leihschläger (3 €), Bälle (5 € je Dose) und die Ballmaschine (8 € pro Stunde) bucht man direkt mit dem Platz und holt sie am Bistro-Tresen ab.</p></details>
     <details><summary>Was passiert bei Regen?</summary><p>Kostenlos stornieren bis 2 Stunden vorher. Bei Gewitter schreibt euch die App die Stunde gut.</p></details>
     <details><summary>Welche Schuhe?</summary><p>Sportschuhe mit glatter oder Allcourt-Sohle. Spikes und Laufschuhe mit grobem Profil bitte nicht.</p></details>
   </div>

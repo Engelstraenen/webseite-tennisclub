@@ -55,15 +55,17 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;content:""}
 .burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
 @media (max-width:1180px){
-  .nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:22px;background:var(--paper);color:var(--ink);transform:translateY(-100%);transition:transform .45s var(--ease);padding:80px 24px}
-  .nav a{font-size:22px;font-family:var(--f-display);font-weight:400}
-  .nav.is-open{transform:none}
+  .nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:18px;background:var(--paper);color:var(--ink);transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;padding:calc(80px + env(safe-area-inset-top)) 24px 40px;overflow-y:auto}
+  .nav a{font-size:22px;font-family:var(--f-display);font-weight:400;min-height:44px;display:flex;align-items:center}
+  .nav.is-open{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+  .top:not(.is-solid) .nav.is-open .btn{border-color:var(--or);color:var(--on-or);background:var(--or)}
   .burger{display:inline-flex;position:relative;z-index:60}
   .nav-open .burger{color:var(--ink)}
 }
 
 /* ---------- Die Linie ---------- */
-.line-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
+.line-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+main{position:relative}
 .line-layer path.track{fill:none;stroke:rgba(var(--or-rgb),.12);stroke-width:2;stroke-dasharray:2 10}
 .line-layer path.draw{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 1px 1.5px rgba(36,38,42,.28))}
 .ball{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:4;pointer-events:none;will-change:transform}
@@ -388,6 +390,13 @@ h1 em,h2 em{font-style:italic;color:var(--or)}
 .pause__back{font-weight:700;text-decoration:none;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
 .check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin:8px 0;min-height:44px}
 .check input{width:22px;height:22px;accent-color:var(--or)}
+
+.rent{border:1px solid var(--hair);border-radius:var(--r-md);padding:8px 14px 4px;margin:14px 0 4px;background:var(--paper)}
+.rent legend{font-weight:800;font-size:14px;padding:0 6px}
+.rent__row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.rent__row:last-child{border-bottom:0}
+.rent__row small{display:block;color:var(--muted);font-size:14px}
+.rent .qty{margin:0;flex:none}
 
 /* ---------- Terrasse ---------- */
 .terrace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:clamp(30px,4vw,56px);align-items:start}

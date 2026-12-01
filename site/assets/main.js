@@ -36,14 +36,14 @@
     layer.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const secs = $$('[data-anchor]', main);
     const mob = W < 700, mL = mob ? 14 : Math.max(26, W * 0.035), mR = W - mL;
-    const pts = [{ x: W * 0.5, y: (secs[0]?.offsetHeight || innerHeight) - 40 }];
+    const pts = [{ x: mob ? 12 : W * 0.5, y: (secs[0]?.offsetHeight || innerHeight) - 40 }];
     anchors = [];
     secs.slice(1).forEach((s, i) => {
       const y = s.offsetTop + Math.min(120, s.offsetHeight * 0.12);
-      const x = i % 2 ? mR : mL;
+      const x = mob ? (i % 2 ? 16 : 9) : (i % 2 ? mR : mL);
       pts.push({ x, y }); anchors.push({ y, x, el: s });
     });
-    pts.push({ x: W * 0.5, y: H - 10 });
+    pts.push({ x: mob ? 12 : W * 0.5, y: H - 10 });
     let d = `M${pts[0].x},${pts[0].y}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
@@ -126,8 +126,10 @@
       let free = 0;
       $$('.court-btn', courts).forEach(b => { const c = +b.dataset.c, bz = busy(state.day, state.hour, c); if (!bz) free++; b.classList.toggle('busy', bz); b.disabled = bz; $('.st', b).textContent = bz ? 'belegt' : 'frei'; b.setAttribute('aria-pressed', state.court === c); b.setAttribute('aria-label', `Platz ${c}, ${bz ? 'belegt' : 'frei'}`); if (bz && state.court === c) state.court = null; });
       $('#slotTxt').textContent = state.court ? `Platz ${state.court} · ${state.hour}:00–${state.hour + 1}:00 Uhr` : `${free} von 6 Plätzen frei um ${state.hour} Uhr – Platz wählen`;
-      $('#bSum').textContent = state.who === 'gast' ? '20 €' : '0 €';
+      const rentSum = $$('.rent__row', bookForm).reduce((a, r) => a + (+$('output', r).textContent) * (+r.dataset.p), 0);
+      $('#bSum').textContent = euro((state.who === 'gast' ? 20 : 0) + rentSum);
     };
+    $$('.rent__row', bookForm).forEach(r => { const [mi, pl] = $$('button', r), out = $('output', r), mx = +r.dataset.max; mi.addEventListener('click', () => { out.textContent = Math.max(0, +out.textContent - 1); render(); }); pl.addEventListener('click', () => { out.textContent = Math.min(mx, +out.textContent + 1); render(); }); });
     days.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.day = +b.dataset.d; render(); });
     heat.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.hour = +b.dataset.h; render(); });
     courts.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; state.court = +b.dataset.c; render(); });
@@ -139,12 +141,13 @@
       if (!$('#bName').value.trim()) { $('#bName').focus(); toast('Bitte Namen eintragen'); return; }
       const code = String(1000 + Math.floor(Math.random() * 9000)).split('').join(' ');
       $('#bCode').textContent = code;
-      $('#bOkTxt').textContent = `Platz ${state.court} · ${state.hour}:00 Uhr · ${state.who === 'gast' ? '20 € vor Ort oder per App' : 'Mitglied'} (Demo)`;
-      $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check', bookForm).forEach(x => x.style.display = 'none');
+      const rent = $$('.rent__row', bookForm).filter(r => +$('output', r).textContent > 0).map(r => `${$('output', r).textContent}× ${r.dataset.r}`);
+      $('#bOkTxt').textContent = `Platz ${state.court} · ${state.hour}:00 Uhr · ${$('#bSum').textContent}${rent.length ? ' · Verleih: ' + rent.join(', ') + ' (am Tresen)' : ''} (Demo)`;
+      $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check,.rent', bookForm).forEach(x => x.style.display = 'none');
       $('#bookOk').classList.add('is-on');
       if ($('#bTable')?.checked && window.TK_afterMatch) { window.TK_afterMatch(state.court, state.hour); $('#bOkTxt').textContent += ' · Terrassentisch vorgemerkt'; }
     });
-    $('#bAgain').addEventListener('click', () => { $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check', bookForm).forEach(x => x.style.display = ''); $('#bookOk').classList.remove('is-on'); state.court = null; render(); });
+    $('#bAgain').addEventListener('click', () => { $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check,.rent', bookForm).forEach(x => x.style.display = ''); $('#bookOk').classList.remove('is-on'); state.court = null; render(); });
     render();
     const mg = $('#miniGrid'); if (mg) { for (let i = 0; i < 18; i++) { const e = document.createElement('i'); if (busy(0, 9 + (i % 9), 1 + (i % 6))) e.className = 'b'; mg.appendChild(e); } }
   }

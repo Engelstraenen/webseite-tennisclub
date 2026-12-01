@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="../assets/fonts.css?v=3">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="../assets/fonts.css?v=4">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -31,6 +31,8 @@
       <p class="hint">Freies Feld antippen · grün = frei</p>
       <div class="sheet" id="aSheet" role="dialog" aria-label="Buchung bestätigen">
         <b id="aSheetT">Platz</b>
+        <label class="check"><input type="checkbox" id="aRacket"> 2 Leihschläger + Bälle (11 €)</label>
+        <label class="check"><input type="checkbox" id="aMachine"> Ballmaschine (8 €)</label>
         <label class="check"><input type="checkbox" id="aTable" checked> Terrassentisch danach</label>
         <div class="row"><button class="btn ghost" id="aCancel">Abbrechen</button><button class="btn" id="aOk">Buchen</button></div>
       </div>
@@ -74,6 +76,6 @@
   <div class="push" id="push" role="status" aria-live="polite"><small>TC Kreidelinie · jetzt</small><b id="pushT"></b><span id="pushS"></span></div>
   <div class="install" id="install"><span>Zum Startbildschirm hinzufügen?</span><button class="btn" id="instBtn">Installieren</button><button class="x" id="instX" aria-label="Schließen">×</button></div>
 </div>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   $('#aCancel').addEventListener('click', () => $('#aSheet').classList.remove('on'));
   $('#aOk').addEventListener('click', () => {
     const x = dateOf(day), code = String(1000 + Math.floor(Math.random() * 9000));
-    mine.push({ k: `${x.toDateString()}|${pick.h}|${pick.c}`, t: `${day ? wd[x.getDay()] : 'Heute'} ${x.getDate()}.${x.getMonth() + 1}. · Platz ${pick.c} · ${pick.h}:00`, code, table: $('#aTable').checked ? `Tisch ab ${pick.h + 1}:00` : '' });
+    mine.push({ k: `${x.toDateString()}|${pick.h}|${pick.c}`, t: `${day ? wd[x.getDay()] : 'Heute'} ${x.getDate()}.${x.getMonth() + 1}. · Platz ${pick.c} · ${pick.h}:00`, code, table: [$('#aRacket').checked ? 'Leihschläger + Bälle' : '', $('#aMachine').checked ? 'Ballmaschine' : '', $('#aTable').checked ? `Tisch ab ${pick.h + 1}:00` : ''].filter(Boolean).join(' · ') });
     store.set('tk-mine', mine); $('#aSheet').classList.remove('on'); grid(); list();
     push('Platz gebucht', `Torcode ${code.split('').join(' ')}`);
     if ($('#aTable').checked) setTimeout(() => push('Dein Tisch ist bereit', `Terrasse, ab ${pick.h + 1}:00 Uhr – Getränke stehen kalt.`), 4200);
