@@ -1,0 +1,8 @@
+.DS_Store
+.env*
+medien/
+storyboards/
+vorschau/
+.claude/settings.local.json
+site/assets/img/.cache.json
+__pycache__/

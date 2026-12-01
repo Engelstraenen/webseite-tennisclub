@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Club-App · TC Kreidelinie (Demo)</title>
+<meta name="theme-color" content="#2e5a44">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kreidelinie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="../assets/fonts.css?v=3">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="back" href="../index.html#app" aria-label="Zur Webseite">←</a>
+    <div><b id="title">Platz buchen</b><small>TC Kreidelinie · Demo</small></div>
+    <button class="bell" id="bell" aria-label="Benachrichtigung testen">●</button>
+  </header>
+
+  <main>
+    <!-- Buchen -->
+    <section class="view is-on" id="v-buchen" aria-label="Platz buchen">
+      <div class="days" id="aDays" role="group" aria-label="Tag"></div>
+      <div class="grid-wrap"><table class="grid" id="aGrid" aria-label="Belegung: Plätze und Stunden"></table></div>
+      <p class="hint">Freies Feld antippen · grün = frei</p>
+      <div class="sheet" id="aSheet" role="dialog" aria-label="Buchung bestätigen">
+        <b id="aSheetT">Platz</b>
+        <label class="check"><input type="checkbox" id="aTable" checked> Terrassentisch danach</label>
+        <div class="row"><button class="btn ghost" id="aCancel">Abbrechen</button><button class="btn" id="aOk">Buchen</button></div>
+      </div>
+      <h3 class="h">Meine Buchungen</h3>
+      <div id="aMine" class="list"></div>
+    </section>
+
+    <!-- Partner -->
+    <section class="view" id="v-partner" aria-label="Partnerbörse">
+      <label class="lbl" for="aLk">Meine LK: <b id="aLkOut">LK 18</b></label>
+      <input type="range" id="aLk" min="1" max="25" value="18">
+      <div id="aPeople" class="list"></div>
+    </section>
+
+    <!-- Spielplan -->
+    <section class="view" id="v-spiel" aria-label="Spielplan">
+      <div class="card live"><span class="dot"></span><b>Live · Damen 30 gegen TC Am Wald</b><div class="score" id="aScore"></div><small>Beispiel-Ergebnis</small></div>
+      <h3 class="h">Nächste Spiele</h3>
+      <div id="aFix" class="list"></div>
+    </section>
+
+    <!-- Ausweis -->
+    <section class="view" id="v-ausweis" aria-label="Mitgliedsausweis">
+      <div class="pass">
+        <div class="pass__top"><img src="icon.svg" alt="" width="40" height="40"><span>TC Kreidelinie<small>Mitglied · Saison 2027</small></span></div>
+        <b class="pass__name">Alex Beispiel</b>
+        <small>Nr. 0427 · Familie</small>
+        <svg class="code" id="aCode" viewBox="0 0 21 21" aria-label="Zugangscode (Demo-Muster)"></svg>
+        <small id="aCodeT">Code erneuert sich in 30 s</small>
+      </div>
+      <p class="hint">Demo: generiertes Muster, kein echter Code. Öffnet im Livebetrieb Tor und Bistro-Konto.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="App-Bereiche">
+    <button class="on" data-v="buchen"><i>▦</i>Buchen</button>
+    <button data-v="partner"><i>⇄</i>Partner</button>
+    <button data-v="spiel"><i>◷</i>Spielplan</button>
+    <button data-v="ausweis"><i>▣</i>Ausweis</button>
+  </nav>
+  <div class="push" id="push" role="status" aria-live="polite"><small>TC Kreidelinie · jetzt</small><b id="pushT"></b><span id="pushS"></span></div>
+  <div class="install" id="install"><span>Zum Startbildschirm hinzufügen?</span><button class="btn" id="instBtn">Installieren</button><button class="x" id="instX" aria-label="Schließen">×</button></div>
+</div>
+<script src="app.js?v=3" defer></script>
+</body>
+</html>

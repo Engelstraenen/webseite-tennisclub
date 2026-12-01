@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TC Kreidelinie – Tennis im Grünen · Demo</title>
+<meta name="description" content="Demo-Webseite eines fiktiven Tennisvereins: Plätze online buchen – auch als Gast –, Probetraining, Partnerbörse, Jugend, Clubhaus und Club-App.">
+<meta name="theme-color" content="#2e5a44">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/img/hero-m.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/img/hero-1920.webp 1920w, assets/img/hero-2048.webp 2048w" imagesizes="100vw" media="(min-width:701px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/fonts.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+<a class="sr" href="#buchen">Direkt zur Platzbuchung</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#start" aria-label="TC Kreidelinie – Start"><img src="assets/logo.svg" alt="" width="36" height="36"><span data-club>TC Kreidelinie</span></a>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Hauptmenü">
+    <a href="#buchen">Platz buchen</a>
+    <a href="#training">Training</a>
+    <a href="#partner">Partnerbörse</a>
+    <a href="#jugend">Jugend &amp; Familie</a>
+    <a href="#mitglied">Mitglied werden</a>
+    <a href="#samstag">Spielplan</a>
+    <a href="#clubhaus">Clubhaus</a>
+    <a href="#bewertungen">Bewertungen</a>
+    <a class="btn" href="app/">Club-App</a>
+  </nav>
+</header>
+
+<main id="main">
+<svg class="line-layer" id="lineLayer" aria-hidden="true"><path class="track" id="lineTrack"/><path class="draw" id="lineDraw"/></svg>
+<div class="ball" id="ball" aria-hidden="true"><i></i></div>
+
+<!-- 0 · Anstoß -->
+<section class="hero" id="start" data-anchor>
+  <picture>
+    <source media="(max-width:700px)" srcset="assets/img/hero-m.webp">
+    <img src="assets/img/hero-1920.webp" srcset="assets/img/hero-1920.webp 1920w, assets/img/hero-2048.webp 2048w" sizes="100vw" alt="Vier grüne Allwetterplätze zwischen hohen Bäumen, daneben das helle Holz-Clubhaus" fetchpriority="high" width="2048" height="1136">
+  </picture>
+  <span class="concept-badge">Demo · fiktiver Verein</span>
+  <div class="hero__in">
+    <span class="eyebrow fade-up d1" style="color:#e9f1e6">Tennis im Grünen · 6 Allwetterplätze</span>
+    <h1 class="fade-up d2">Ein Platz ist frei. <em>Für dich.</em></h1>
+    <p class="lead fade-up d3">Spielen ohne Mitgliedschaft, Probetraining für Einsteiger und Kinder, Doppelpartner per Klick – und danach auf die Terrasse.</p>
+    <div class="hero__cta fade-up d4">
+      <a class="btn btn--solid" href="#buchen">Platz buchen – auch als Gast <span class="arr">→</span></a>
+      <a class="btn btn--light" href="#training">Kostenloses Probetraining</a>
+    </div>
+    <div class="hero__facts fade-up d4"><span>Ganzjährig bespielbar</span><span>Buchung bis 21 Uhr</span><span>Familienbeitrag</span></div>
+  </div>
+</section>
+
+<!-- Linienmaschine -->
+<section class="machine" id="linie" aria-label="Die erste Linie der Saison">
+  <picture id="machineMedia"><source media="(max-width:700px)" srcset="assets/img/linie-m.webp"><img src="assets/img/linie-2048.webp" srcset="assets/img/linie-1280.webp 1280w, assets/img/linie-2048.webp 2048w" sizes="100vw" alt="Linienwagen zieht eine frische weiße Linie auf dem grünen Platz" loading="lazy" width="2048" height="1136"></picture>
+  <div class="machine__txt reveal">
+    <span class="eyebrow" style="color:#e9f1e6">Kapitel 0 · Die Linie</span>
+    <h2>Jede Saison beginnt <em style="color:#e9f1e6">mit einer Linie.</em></h2>
+    <p>Folge ihr. Jede Linie des Platzes führt dich zu einem Teil des Clubs – und der Ball zeigt, wo du gerade bist.</p>
+  </div>
+</section>
+
+<!-- Linien-Navigation -->
+<section class="sec" id="karte" data-anchor>
+  <div class="wrap courtnav">
+    <svg viewBox="0 0 600 380" role="img" aria-label="Tennisplatz von oben – jede Linie führt zu einem Kapitel" id="courtSvg">
+      <g data-go="buchen"><path class="cl" d="M40 40V340"/><path class="hit" d="M40 40V340"/></g>
+      <g data-go="mitglied"><path class="cl" d="M40 40H560M40 340H560"/><path class="hit" d="M40 40H560M40 340H560"/></g>
+      <g data-go="jugend"><path class="cl" d="M40 80H560M40 300H560"/><path class="hit" d="M40 80H560M40 300H560"/></g>
+      <g data-go="training"><path class="cl" d="M160 80V300M440 80V300"/><path class="hit" d="M160 80V300M440 80V300"/></g>
+      <g data-go="samstag"><path class="cl" d="M160 190H440"/><path class="hit" d="M160 190H440"/></g>
+      <g data-go="partner"><path class="net" d="M300 26V354"/><path class="cl" d="M300 26V354" style="stroke-width:2"/><path class="hit" d="M300 26V354"/></g>
+      <g data-go="clubhaus"><path class="cl" d="M560 40V340"/><path class="hit" d="M560 40V340"/></g>
+    </svg>
+    <div>
+      <div class="sec__head reveal" style="margin-bottom:22px">
+        <span class="eyebrow">Der Platz als Wegweiser</span>
+        <h2>Tipp eine Linie an.</h2>
+      </div>
+      <ul class="reveal">
+        <li><a href="#buchen" data-line="buchen"><span class="ico">G</span><span><b>Grundlinie</b><small>Platz buchen – auch als Gast</small></span><span>→</span></a></li>
+        <li><a href="#training" data-line="training"><span class="ico">A</span><span><b>Aufschlaglinie</b><small>Probetraining &amp; Trainer</small></span><span>→</span></a></li>
+        <li><a href="#partner" data-line="partner"><span class="ico">N</span><span><b>Netz</b><small>Partnerbörse</small></span><span>→</span></a></li>
+        <li><a href="#jugend" data-line="jugend"><span class="ico">E</span><span><b>Einzel-Seitenlinie</b><small>Jugend &amp; Familie</small></span><span>→</span></a></li>
+        <li><a href="#mitglied" data-line="mitglied"><span class="ico">D</span><span><b>Doppel-Seitenlinie</b><small>Mitglied werden</small></span><span>→</span></a></li>
+        <li><a href="#samstag" data-line="samstag"><span class="ico">M</span><span><b>Mittellinie</b><small>Ein Samstag im Club &amp; Spielplan</small></span><span>→</span></a></li>
+        <li><a href="#clubhaus" data-line="clubhaus"><span class="ico">C</span><span><b>Gegenüber</b><small>Clubhaus &amp; Bistro</small></span><span>→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · Grundlinie: Buchen -->
+<section class="sec" id="buchen" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Grundlinie</span>
+      <h2>Spielen, wann es passt. <em>Auch ohne Mitgliedschaft.</em></h2>
+      <p class="lead">Tag wählen, freie Stunde antippen, Platz aussuchen. Die Leiste zeigt, wie voll der Tag ist – grüne Felder sind frei.</p>
+    </div>
+    <div class="book">
+      <div class="book__media">
+        <div class="window" data-window><img src="assets/img/aufsprung-1280.webp" srcset="assets/img/aufsprung-1280.webp 1280w, assets/img/aufsprung-2048.webp 2048w" sizes="(max-width:1000px) 92vw, 45vw" alt="Ein Tennisball springt genau auf der weißen Grundlinie auf" loading="lazy" width="2048" height="1136"></div>
+        <div class="photo reveal"><img src="assets/img/gaeste-1280.webp" srcset="assets/img/gaeste-1280.webp 1280w, assets/img/gaeste-2048.webp 2048w" sizes="(max-width:1000px) 92vw, 45vw" alt="Zwei Freunde mit Schlägern kommen als Gäste am Clubtor an" loading="lazy" width="2048" height="1136"></div>
+        <p class="small">Gäste zahlen pro Stunde, Mitglieder spielen frei. Schläger und Bälle gibt es im Bistro zum Leihen.</p>
+        <a class="more" href="platzbuchung.html">Preise, Regeln und Belag im Detail →</a>
+      </div>
+      <form class="book__panel" id="bookForm" novalidate>
+        <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
+        <div class="heat" id="heat" role="group" aria-label="Uhrzeit wählen"></div>
+        <div class="heat-legend"><span>07 Uhr</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(46,90,68,.12)"></i> frei · <i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2e5a44"></i> voll</span><span>21 Uhr</span></div>
+        <p style="margin:18px 0 0;font-weight:700" id="slotTxt">Platz wählen</p>
+        <div class="courts" id="courts" role="group" aria-label="Platz wählen"></div>
+        <div class="seg" role="group" aria-label="Ich spiele als">
+          <button type="button" aria-pressed="true" data-who="gast">Gast</button>
+          <button type="button" aria-pressed="false" data-who="mitglied">Mitglied</button>
+        </div>
+        <div class="field"><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" required placeholder="Vor- und Nachname"></div>
+        <label class="check"><input type="checkbox" id="bTable" checked> Terrassentisch für nach dem Match reservieren</label>
+        <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
+        <div class="book__sum"><span><span class="small">Summe</span><br><strong id="bSum">20 €</strong></span><button class="btn btn--solid" type="submit">Verbindlich buchen <span class="arr">→</span></button></div>
+        <p class="demo-note">Demo: Belegung und Preise sind Beispielwerte, es wird nichts gesendet.</p>
+        <div class="ok" id="bookOk" role="status" aria-live="polite"><p class="small">Gebucht – dein Torcode</p><div class="code" id="bCode">–</div><p class="small" id="bOkTxt"></p><button type="button" class="btn" id="bAgain">Noch einen Platz buchen</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- Einschub: nach dem Match / Schläger -->
+<aside class="pause" aria-label="Kurz rüber ins Clubhaus">
+  <div class="pause__in">
+    <div class="pause__img reveal"><img src="assets/img/schlaeger-1280.webp" srcset="assets/img/schlaeger-1280.webp 1280w, assets/img/schlaeger-2048.webp 2048w" sizes="(max-width:800px) 92vw, 44vw" alt="Schlägerverleih und Bespannmaschine am Bistro-Tresen" loading="lazy" width="2048" height="1136"></div>
+    <div class="pause__txt reveal">
+      <span class="pause__tag">Kurz rüber ins Clubhaus</span>
+      <h3>Kein Schläger? Kein Problem.</h3>
+      <p>Leihschläger und Bälle gibt es am Bistro-Tresen, Bespannung in 24 Stunden. Und wer bucht, reserviert den Tisch für danach gleich mit.</p>
+      <div class="pause__links"><a class="more" href="#clubhaus" data-table="4">Tisch nach dem Match ansehen →</a><a class="pause__back" href="#training">Weiter mit Tennis ↓</a></div>
+    </div>
+  </div>
+</aside>
+
+<!-- 2 · Aufschlaglinie: Training -->
+<section class="sec" id="training" data-anchor>
+  <div class="wrap">
+    <div class="split">
+      <div class="sec__head reveal" style="margin:0">
+        <span class="chap-no">Aufschlaglinie</span>
+        <h2>Die erste Stunde <em>schenken wir dir.</em></h2>
+        <p class="lead">Probetraining für Erwachsene und Kinder, Schläger inklusive. Danach weißt du, ob Tennis dein Ding ist – und bei wem du weitermachen willst.</p>
+        <a class="more" href="training.html">Kurse, Preise, Ablauf →</a>
+      </div>
+      <div class="photo reveal"><img src="assets/img/training-1280.webp" srcset="assets/img/training-1280.webp 1280w, assets/img/training-2048.webp 2048w" sizes="(max-width:1000px) 92vw, 46vw" alt="Trainerin spielt einer Einsteigerin Bälle aus dem Korb zu" loading="lazy" width="2048" height="1136"></div>
+    </div>
+
+    <div class="coaches" id="coaches">
+      <article class="coach reveal">
+        <div class="coach__img"><img src="assets/img/coach-lena-800.webp" alt="Trainerin Lena auf dem Platz" loading="lazy" width="800" height="1000"></div>
+        <div class="coach__b"><h3>Lena</h3><div class="chips"><span class="chip">Einsteiger</span><span class="chip">Damen</span><span class="chip">Cardio-Tennis</span></div>
+        <p class="small">Holt Wiedereinsteiger nach Jahren Pause zurück auf den Platz – ohne Druck, mit viel Spiel.</p>
+        <details><summary>Probetraining bei Lena</summary><div class="slots" data-coach="Lena"></div></details></div>
+      </article>
+      <article class="coach reveal">
+        <div class="coach__img"><img src="assets/img/coach-marco-800.webp" alt="Trainer Marco auf dem Platz" loading="lazy" width="800" height="1000"></div>
+        <div class="coach__b"><h3>Marco</h3><div class="chips"><span class="chip">Medenspiel</span><span class="chip">Technik</span><span class="chip">Videoanalyse</span></div>
+        <p class="small">Für alle, die besser werden wollen: Aufschlag, Taktik im Doppel, Vorbereitung aufs Medenspiel.</p>
+        <details><summary>Probetraining bei Marco</summary><div class="slots" data-coach="Marco"></div></details></div>
+      </article>
+      <article class="coach reveal">
+        <div class="coach__img"><img src="assets/img/coach-jonas-800.webp" alt="Jugendtrainer Jonas auf dem Platz" loading="lazy" width="800" height="1000"></div>
+        <div class="coach__b"><h3>Jonas</h3><div class="chips"><span class="chip">Kinder 4–10</span><span class="chip">Ballschule</span><span class="chip">Feriencamps</span></div>
+        <p class="small">Macht aus Bewegungsspielen Tennis: Kleinfeld, weiche Bälle, viele Erfolgserlebnisse.</p>
+        <details><summary>Probetraining bei Jonas</summary><div class="slots" data-coach="Jonas"></div></details></div>
+      </article>
+    </div>
+
+    <div class="lk reveal">
+      <div>
+        <span class="eyebrow">Leistungsklasse</span>
+        <h3 style="margin:10px 0">Wo stehst du gerade?</h3>
+        <p class="small">In Deutschland wird die Spielstärke in Leistungsklassen von LK 25 (Einstieg) bis LK 1 (Spitze) gemessen. Schieb den Regler – wir sagen dir, welches Training passt.</p>
+        <label class="sr" for="lkRange">Leistungsklasse</label>
+        <input class="range" type="range" id="lkRange" min="1" max="25" value="22">
+      </div>
+      <div>
+        <div class="lk__out" id="lkOut">LK 22</div>
+        <p id="lkTxt" style="font-size:19px;margin:12px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Netz: Partner -->
+<section class="sec" id="partner" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Netz</span>
+      <h2>Kein Partner? <em>Gibt's nicht mehr.</em></h2>
+      <p class="lead">Stell ein, wie stark du spielst und wann du Zeit hast. Die Börse zeigt nur Leute, mit denen ein gutes Match wahrscheinlich ist.</p>
+    </div>
+    <div class="partner">
+      <div>
+        <div class="photo reveal" style="margin-bottom:18px"><img src="assets/img/netz-1280.webp" srcset="assets/img/netz-1280.webp 1280w, assets/img/netz-2048.webp 2048w" sizes="(max-width:1000px) 92vw, 40vw" alt="Zwei Spieler geben sich nach dem Match am Netz die Hand" loading="lazy" width="2048" height="1136"></div>
+        <div class="filters reveal">
+          <div><label for="pLk"><b>Meine Leistungsklasse: <span id="pLkOut">LK 18</span></b></label><input class="range" type="range" id="pLk" min="1" max="25" value="18"></div>
+          <div class="seg" role="group" aria-label="Spielform"><button type="button" aria-pressed="true" data-form="alle">Alle</button><button type="button" aria-pressed="false" data-form="Einzel">Einzel</button><button type="button" aria-pressed="false" data-form="Doppel">Doppel</button></div>
+          <div class="seg" role="group" aria-label="Zeit"><button type="button" aria-pressed="true" data-zeit="alle">Jederzeit</button><button type="button" aria-pressed="false" data-zeit="morgens">Morgens</button><button type="button" aria-pressed="false" data-zeit="abends">Abends</button></div>
+          <p><span class="count" id="pCount">0</span> passende Partner (± 3 LK)</p>
+        </div>
+      </div>
+      <div class="people" id="people" aria-live="polite"></div>
+    </div>
+    <p class="demo-note">Demo-Profile ohne echte Personen. In der Club-App sehen nur Mitglieder und registrierte Gäste die Börse.</p>
+    <p style="margin-top:18px"><a class="more" href="partner.html">So funktioniert die Partnerbörse →</a></p>
+  </div>
+</section>
+
+<!-- 4 · Jugend & Familie -->
+<section class="sec" id="jugend" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Einzel-Seitenlinie</span>
+      <h2>Der Platz wächst <em>mit deinem Kind.</em></h2>
+      <p class="lead">Kinder lernen Tennis auf kleineren Feldern mit langsameren Bällen – so klappt der Ballwechsel schon in der ersten Stunde. Wähle das Alter:</p>
+    </div>
+    <div class="kids">
+      <div class="kids__court reveal">
+        <div class="agepick" id="agePick" role="group" aria-label="Alter des Kindes"></div>
+        <svg viewBox="0 0 260 130" id="kidSvg" role="img" aria-label="Spielfeldgröße im Vergleich zum Großfeld">
+          <rect class="fullc" x="10" y="10" width="240" height="110" rx="2"/>
+          <rect class="kidc" id="kidRect" x="75" y="37" width="110" height="56" rx="2"/>
+          <line x1="130" y1="5" x2="130" y2="125" stroke="rgba(36,38,42,.5)" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>
+        <p class="small" style="margin-top:10px">Gestrichelt: das Großfeld mit 23,77 m Länge.</p>
+      </div>
+      <div class="kids__res reveal" id="kidRes"></div>
+    </div>
+    <div class="duo">
+      <div class="photo reveal"><img src="assets/img/kinder-1280.webp" srcset="assets/img/kinder-1280.webp 1280w, assets/img/kinder-2048.webp 2048w" sizes="(max-width:640px) 92vw, 55vw" alt="Kindertraining mit Minifeldern und weichen Bällen" loading="lazy" width="2048" height="1136"></div>
+      <div class="photo reveal"><img src="assets/img/familie-1280.webp" srcset="assets/img/familie-1280.webp 1280w, assets/img/familie-2048.webp 2048w" sizes="(max-width:640px) 92vw, 40vw" alt="Vater und Tochter spielen, die Mutter schaut mit dem Kleinkind zu" loading="lazy" width="2048" height="1136"></div>
+    </div>
+    <p style="margin-top:24px"><a class="more" href="jugend.html">Ballschule, Teams und Feriencamps →</a></p>
+  </div>
+</section>
+
+<aside class="pause pause--flip" aria-label="Während die Kinder spielen">
+  <div class="pause__in">
+    <div class="pause__img reveal"><img src="assets/img/eltern-kaffee-1280.webp" srcset="assets/img/eltern-kaffee-1280.webp 1280w, assets/img/eltern-kaffee-2048.webp 2048w" sizes="(max-width:800px) 92vw, 44vw" alt="Eltern mit Cappuccino auf der Terrasse schauen dem Kindertraining zu" loading="lazy" width="2048" height="1136"></div>
+    <div class="pause__txt reveal">
+      <span class="pause__tag">Währenddessen auf der Terrasse</span>
+      <h3>Eltern-Kaffee mit Blick auf Platz 5.</h3>
+      <p>Während der Ballschule gibt es Cappuccino und Kuchen für Eltern zum Clubpreis – Tisch 2 und 3 stehen direkt am Kinderplatz.</p>
+      <div class="pause__links"><a class="more" href="#clubhaus" data-table="2">Tisch am Kinderplatz →</a><a class="pause__back" href="#mitglied">Weiter: Was kostet Tennis? ↓</a></div>
+    </div>
+  </div>
+</aside>
+
+
+<!-- 5 · Mitglied -->
+<section class="sec" id="mitglied" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Doppel-Seitenlinie</span>
+      <h2>Was kostet ein Jahr Tennis <em>für euch?</em></h2>
+      <p class="lead">Stell deine Familie zusammen. Der Rechner zeigt den Jahresbeitrag – und rechts, ab wie vielen Stunden sich die Mitgliedschaft gegenüber dem Gastspiel lohnt.</p>
+    </div>
+    <div class="calc">
+      <div class="calc__box reveal" id="calcBox">
+        <div class="stepper" data-k="erw"><span><b>Erwachsene</b><small>ab 18 Jahren</small></span><span class="ctl"><button type="button" aria-label="weniger Erwachsene">−</button><output>1</output><button type="button" aria-label="mehr Erwachsene">+</button></span></div>
+        <div class="stepper" data-k="kind"><span><b>Kinder &amp; Jugendliche</b><small>bis 18 Jahre</small></span><span class="ctl"><button type="button" aria-label="weniger Kinder">−</button><output>0</output><button type="button" aria-label="mehr Kinder">+</button></span></div>
+        <div class="stepper" data-k="stud"><span><b>Studierende &amp; Azubis</b><small>bis 27 Jahre</small></span><span class="ctl"><button type="button" aria-label="weniger Studierende">−</button><output>0</output><button type="button" aria-label="mehr Studierende">+</button></span></div>
+        <div class="seg" role="group" aria-label="Tarif" style="margin-top:18px"><button type="button" aria-pressed="true" data-tarif="voll">Vollmitglied</button><button type="button" aria-pressed="false" data-tarif="schnupper">Schnupperjahr</button></div>
+        <p class="small" style="margin-top:18px">Euer Jahresbeitrag</p>
+        <div class="price" id="price">240 €</div>
+        <p class="small" id="priceTxt">Familien ab 3 Personen zahlen den gedeckelten Familienbeitrag.</p>
+        <a class="btn btn--solid" href="mitgliedschaft.html" style="margin-top:10px">Mitgliedschaft anfragen <span class="arr">→</span></a>
+      </div>
+      <div class="calc__box reveal">
+        <b>Gast oder Mitglied?</b>
+        <p class="small" style="margin:4px 0 12px">Spielstunden pro Woche (eine Person, Saison mit 40 Wochen)</p>
+        <label class="sr" for="hRange">Stunden pro Woche</label>
+        <input class="range" type="range" id="hRange" min="0" max="4" step=".5" value="1">
+        <svg class="chart" viewBox="0 0 420 240" id="beChart" role="img" aria-label="Kostenvergleich Gast und Mitglied"></svg>
+        <p id="beTxt" style="font-weight:700;margin:8px 0 0"></p>
+      </div>
+    </div>
+    <div class="data reveal">
+      <div>
+        <span class="eyebrow">Tennis wächst wieder</span>
+        <h3 style="margin:10px 0">Mitglieder im Deutschen Tennis Bund</h3>
+        <p class="small">Nach dem Höchststand in den 90ern ging es lange bergab. Seit 2021 steigen die Zahlen jedes Jahr – 2025 zum fünften Mal in Folge, erstmals seit 2012 wieder über 1,5 Millionen.</p>
+      </div>
+      <div>
+        <div class="bars" id="dtbBars">
+          <div class="bar light"><span>1994</span><i data-w="100"></i><span>≈ 2,3 Mio.</span></div>
+          <div class="bar light"><span>2021</span><i data-w="60"></i><span>≈ 1,38 Mio.</span></div>
+          <div class="bar"><span>2025</span><i data-w="66"></i><span>&gt; 1,5 Mio.</span></div>
+        </div>
+        <p class="src" style="margin-top:12px">Quellen: <a href="https://www.tennis.de/content/dam/tennis/dtb/Verband/dokumente/dtb-gesch%C3%A4ftsbericht/2025/2025_DTB-Gescha%CC%88ftsbericht_.pdf.coredownload.inline.pdf" rel="noopener">DTB-Geschäftsbericht 2025</a>, <a href="https://de.statista.com/infografik/10686/mitglieder-im-deutschen-tennis-bund" rel="noopener">Statista</a>. Balken gerundet.</p>
+      </div>
+    </div>
+    <p class="demo-note">Alle Beiträge und Gastpreise sind Beispielwerte eines fiktiven Vereins.</p>
+  </div>
+</section>
+
+<!-- 6 · Ein Samstag im Club -->
+<section class="sec day" id="samstag" data-anchor>
+  <div class="sec__head reveal">
+    <span class="chap-no">Mittellinie</span>
+    <h2>Ein Samstag <em>im Club.</em></h2>
+    <p class="lead">Von der Platzpflege um sieben bis zum Feierabend-Doppel: Wisch durch den Tag – mittags läuft das Medenspiel live.</p>
+  </div>
+  <div class="day__rail" id="dayRail" tabindex="0" aria-label="Tagesablauf, waagerecht scrollbar">
+    <article class="hour"><div class="hour__img"><img src="assets/img/pflege-1280.webp" alt="Platzwart zieht morgens den Schleppbesen über den grünen Platz" loading="lazy" width="1280" height="720"></div><div class="hour__b"><span class="time">07:00</span><h3>Platzpflege</h3><p class="small">Allwetterplätze brauchen kein Wasser und keine Winterpause – nur einen Besen und jemanden, der früh aufsteht.</p></div></article>
+    <article class="hour text"><span class="time">09:00</span><div><h3>Ballschule</h3><p class="small">16 Kinder, 4 Minifelder, 0 Tränen. Eltern trinken solange Kaffee im Bistro.</p></div><a class="more" href="#jugend">Zur Jugend →</a></article>
+    <article class="hour text"><span class="time">11:00</span><div><h3>Gäste-Stunde</h3><p class="small">Die meisten Gastbuchungen kommen am Wochenende vormittags. Freie Plätze siehst du oben in der Tagesleiste.</p></div><a class="more" href="#buchen">Jetzt buchen →</a></article>
+    <article class="hour"><div class="hour__img"><img src="assets/img/medenspiel-1280.webp" alt="Doppel im Medenspiel, Zuschauer auf der Holzbank" loading="lazy" width="1280" height="720"></div><div class="hour__b"><span class="time">14:00</span><span class="live">Live · Medenspiel Damen 30</span><div class="score" id="score"></div><p class="small" style="margin-top:6px">Beispiel-Ergebnis, im Livebetrieb aus der Ergebnis-Datenbank des Verbands.</p></div></article>
+    <article class="hour text"><span class="time">17:00</span><div><h3>Training Leistung</h3><p class="small">Marco bereitet die Herren 40 auf den Aufstieg vor. Platz 1 und 2 sind dafür reserviert.</p></div><a class="more" href="#training">Zu den Trainern →</a></article>
+    <article class="hour"><div class="hour__img"><img src="assets/img/feierabend-1280.webp" alt="Gemischtes Doppel im warmen Abendlicht" loading="lazy" width="1280" height="720"></div><div class="hour__b"><span class="time">19:00</span><h3>Feierabend-Doppel</h3><p class="small">Offenes Doppel für alle – Paarungen lost die Club-App aus.</p></div></article>
+    <article class="hour text"><span class="time">21:00</span><div><h3>Letzter Ball</h3><p class="small">Die Plätze schließen, die Terrasse noch nicht.</p></div><a class="more" href="#clubhaus">Zum Clubhaus →</a></article>
+  </div>
+  <div class="rail-ctl"><button type="button" aria-label="Früher am Tag" data-rail="-1">←</button><button type="button" aria-label="Später am Tag" data-rail="1">→</button></div>
+  <p style="padding:0 var(--pad);margin-top:22px"><a class="more" href="spielplan.html">Alle Mannschaften &amp; Spielplan →</a></p>
+</section>
+
+<!-- 7 · Clubhaus (Gastro 3 + Gastro 2) -->
+<section class="sec" id="clubhaus" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Gegenüber</span>
+      <h2>Nach dem Match <em>auf die Terrasse.</em></h2>
+      <p class="lead">Das Bistro ist offen für alle – auch ohne Schläger. Such dir deinen Tisch aus wie einen Platz: von oben, mit Blick aufs Spiel.</p>
+    </div>
+    <div class="club-hero reveal">
+      <picture><source media="(max-width:700px)" srcset="assets/img/terrasse-m.webp"><img src="assets/img/terrasse-2048.webp" srcset="assets/img/terrasse-1280.webp 1280w, assets/img/terrasse-2048.webp 2048w" sizes="92vw" alt="Holzterrasse des Clubhauses mit Gästen über den grünen Plätzen" loading="lazy" width="2048" height="1136"></picture>
+      <div class="club-hero__card"><span class="open-now" id="openNow">Heute geöffnet</span><p class="small" style="margin:6px 0 0">Mo–Fr 15–22 Uhr · Sa/So 9–22 Uhr<br>Küche bis 21 Uhr</p></div>
+    </div>
+
+    <div class="terrace">
+      <div class="terrace__plan reveal">
+        <div class="terrace__head"><b>Terrasse von oben</b><span class="small">Grün = frei · antippen zum Wählen</span></div>
+        <svg viewBox="0 0 520 360" id="terraceSvg" role="group" aria-label="Terrassenplan mit Tischen">
+          <rect x="10" y="10" width="500" height="250" rx="6" class="t-deck"/>
+          <path d="M10 270H510" class="t-rail"/>
+          <rect x="60" y="285" width="400" height="70" class="t-court"/>
+          <path d="M60 320H460M260 285V355" class="t-courtline"/>
+          <text x="260" y="350" text-anchor="middle" class="t-label t-label--light">Platz 1 · Blick vom Geländer</text>
+          <rect x="20" y="20" width="150" height="46" rx="6" class="t-bar"/><text x="95" y="48" text-anchor="middle" class="t-label">Tresen · Schläger</text>
+        </svg>
+        <p class="small" style="margin-top:8px">Tische 1–4 stehen am Geländer mit Blick auf Platz 1, Tisch 2 und 3 auch nah am Kinderplatz.</p>
+      </div>
+      <form class="terrace__card reveal" id="tableForm" novalidate>
+        <span class="eyebrow">Tisch nach dem Match</span>
+        <h3 id="tTitle" style="margin:10px 0 4px">Tisch wählen</h3>
+        <p class="small" id="tMatch">Noch kein Platz gebucht – oder einfach so vorbeikommen.</p>
+        <div class="field"><label for="tTime">Uhrzeit</label><select id="tTime"></select></div>
+        <div class="field"><label for="tPers">Personen</label><select id="tPers"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+        <div id="tOrder" class="t-order"><span class="small">Vorbestellung: noch nichts</span></div>
+        <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
+        <button class="btn btn--solid" type="submit" style="margin-top:12px;width:100%">Tisch reservieren <span class="arr">→</span></button>
+        <div class="notice" id="tNotice" role="status" aria-live="polite"><span class="notice__app">Club-App · jetzt</span><b>Dein Tisch ist bereit</b><span id="tNoticeTxt"></span></div>
+        <p class="demo-note">Demo: es wird nichts gesendet.</p>
+      </form>
+    </div>
+
+    <div class="sec__head reveal" style="margin:clamp(48px,6vw,90px) 0 0">
+      <span class="eyebrow">Vorbestellen</span>
+      <h3 style="font-size:clamp(28px,3vw,40px)">Steht kalt, wenn ihr kommt.</h3>
+    </div>
+    <div class="menu" id="menu">
+      <article class="dish reveal" data-dish="Flammkuchen" data-price="11.5"><div class="dish__img"><img src="assets/img/flammkuchen-800.webp" srcset="assets/img/flammkuchen-800.webp 800w, assets/img/flammkuchen-1280.webp 1280w" sizes="(max-width:640px) 92vw, 30vw" alt="Flammkuchen mit Crème fraîche, Zwiebeln und Speck, dazu Apfelschorle" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Flammkuchen</strong><span>11,50 €</span></div><p class="small">Crème fraîche, Zwiebeln, Speck. Dazu Apfelschorle.</p><div class="qty"><button type="button" aria-label="Flammkuchen weniger">−</button><output>0</output><button type="button" aria-label="Flammkuchen mehr">+</button></div></div></article>
+      <article class="dish reveal" data-dish="Match-Bowl" data-price="13.9"><div class="dish__img"><img src="assets/img/bowl-800.webp" srcset="assets/img/bowl-800.webp 800w, assets/img/bowl-1280.webp 1280w" sizes="(max-width:640px) 92vw, 30vw" alt="Sommersalat mit Hähnchen und Avocado, dazu Eistee" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Match-Bowl</strong><span>13,90 €</span></div><p class="small">Hähnchen, Avocado, Gurke, Kerne. Hausgemachter Eistee.</p><div class="qty"><button type="button" aria-label="Match-Bowl weniger">−</button><output>0</output><button type="button" aria-label="Match-Bowl mehr">+</button></div></div></article>
+      <article class="dish reveal" data-dish="Clubschnitzel" data-price="16.5"><div class="dish__img"><img src="assets/img/schnitzel-800.webp" srcset="assets/img/schnitzel-800.webp 800w, assets/img/schnitzel-1280.webp 1280w" sizes="(max-width:640px) 92vw, 30vw" alt="Schnitzel mit Zitrone und Kartoffelsalat, dazu Weizenbier" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Clubschnitzel</strong><span>16,50 €</span></div><p class="small">Paniert, mit Zitrone und Kartoffelsalat nach Hausrezept.</p><div class="qty"><button type="button" aria-label="Clubschnitzel weniger">−</button><output>0</output><button type="button" aria-label="Clubschnitzel mehr">+</button></div></div></article>
+    </div>
+    <div class="drinks reveal" id="drinks" role="group" aria-label="Getränke vorbestellen">
+      <button type="button" data-drink="Apfelschorle" data-price="3.9">Apfelschorle 0,4 · 3,90 €</button>
+      <button type="button" data-drink="Eistee" data-price="4.2">Eistee hausgemacht · 4,20 €</button>
+      <button type="button" data-drink="Alkoholfreies Weizen" data-price="4.5">Alkoholfreies Weizen · 4,50 €</button>
+      <button type="button" data-drink="Cappuccino" data-price="3.2">Cappuccino · 3,20 €</button>
+    </div>
+
+    <div class="after">
+      <div class="photo reveal"><img src="assets/img/bistro-1280.webp" srcset="assets/img/bistro-1280.webp 1280w, assets/img/bistro-2048.webp 2048w" sizes="(max-width:1000px) 92vw, 46vw" alt="Heller Bistro-Tresen im Clubhaus mit Kuchenvitrine" loading="lazy" width="2048" height="1136"></div>
+      <div class="reveal">
+        <span class="eyebrow">Im Clubhaus</span>
+        <h3 style="margin:10px 0">Termine mit Tisch.</h3>
+        <div class="evs">
+          <article class="ev"><img src="assets/img/saisonstart-1280.webp" alt="Saisoneröffnung mit Schnuppertennis für Familien" loading="lazy" width="1280" height="710"><div><span class="ev__d">12. April</span><b>Saisoneröffnung</b><span class="small">Schnuppertennis für alle, Grill ab 15 Uhr</span></div></article>
+          <article class="ev"><img src="assets/img/brunch-1280.webp" alt="Sonntagsbrunch auf der Terrasse" loading="lazy" width="1280" height="710"><div><span class="ev__d">Jeden Sonntag</span><b>Brunch am Platz</b><span class="small">10–13 Uhr, Tische 1–4 zuerst weg</span></div></article>
+          <article class="ev"><img src="assets/img/grillabend-1280.webp" alt="Grillabend nach dem Medenspiel auf der Wiese" loading="lazy" width="1280" height="710"><div><span class="ev__d">Heimspieltage</span><b>Grillabend nach dem Medenspiel</b><span class="small">Gäste und Gegner willkommen</span></div></article>
+        </div>
+        <a class="more" href="clubhaus.html" style="margin-top:16px">Ganze Karte, Allergene &amp; Feiern im Clubhaus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · App -->
+<section class="sec" id="app" data-anchor>
+  <div class="wrap app">
+    <div class="phone reveal" aria-hidden="true">
+      <div class="phone__screen">
+        <div class="phone__bar"><span>9:41</span><span>●●●</span></div>
+        <div class="phone__head">Samstag</div>
+        <div class="phone__body">
+          <div class="mini"><b>Platz 3 · 18:00</b>Gebucht · Torcode 4 8 1 7</div>
+          <div class="mini"><b>Belegung heute</b><div class="mini-grid" id="miniGrid"></div></div>
+          <div class="mini"><b>Partneranfrage</b>Doppel, LK 16–20, Sonntag 10 Uhr</div>
+          <div class="mini"><b>Live: Damen 30</b>Stand 4 : 2 nach Einzeln</div>
+        </div>
+        <div class="phone__tabs"><span class="on">Buchen</span><span>Partner</span><span>Spielplan</span><span>Ausweis</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Club-App</span>
+      <h2 style="margin:12px 0">Der Club <em>in der Hosentasche.</em></h2>
+      <p class="lead">Ohne App-Store: einmal öffnen, „Zum Startbildschirm“ – fertig.</p>
+      <div class="feat">
+        <div><span class="ico">1</span><span><b>Platz buchen</b><br><span class="small">Alle sechs Plätze, Stunde für Stunde, mit Torcode.</span></span></div>
+        <div><span class="ico">2</span><span><b>Partnerbörse</b><br><span class="small">Anfragen nach Leistungsklasse, Spielform und Zeit.</span></span></div>
+        <div><span class="ico">3</span><span><b>Spielplan &amp; Live</b><br><span class="small">Alle Mannschaften, Ergebnisse Punkt für Punkt.</span></span></div>
+        <div><span class="ico">4</span><span><b>Mitgliedsausweis</b><br><span class="small">Digital, mit Code fürs Tor und fürs Bistro.</span></span></div>
+      </div>
+      <a class="btn btn--solid" href="app/">App öffnen <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Bewertungen (immer ganz unten) -->
+<section class="sec reviews" id="bewertungen" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="eyebrow">Bewertungen</span>
+      <h2>Was Gäste <em>sagen würden.</em></h2>
+    </div>
+    <div class="rev-stage" id="revStage">
+      <div class="rev is-on"><blockquote>„Wir haben spontan am Sonntag gebucht, waren zehn Minuten später auf dem Platz und danach noch zwei Stunden auf der Terrasse.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+      <div class="rev"><blockquote>„Unsere Tochter wollte nach der ersten Ballschule gar nicht mehr nach Hause.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+      <div class="rev"><blockquote>„Über die Partnerbörse habe ich endlich eine feste Doppelrunde gefunden.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+    </div>
+    <p class="rev-note">Dies ist die Demo eines fiktiven Vereins. Es gibt keine echten Bewertungen; die Texte oben sind selbst geschriebene Beispiele. Im Livebetrieb würden hier die echten Profile (z. B. Google) nach Einwilligung eingeblendet – mit Hinweis, ob und wie Bewertungen geprüft werden.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div>
+      <a class="brand" href="#start" style="color:#fff"><img src="assets/logo.svg" alt="" width="36" height="36" style="filter:brightness(1.6)"><span data-club>TC Kreidelinie</span></a>
+      <p style="opacity:.85;margin-top:14px">Tennis im Grünen · 6 Allwetterplätze · Clubhaus &amp; Bistro<br>Musterweg 1 · 00000 Musterstadt</p>
+      <div class="social" aria-label="Social Media (Demo)">
+        <a href="#demo" aria-label="Instagram (Demo)"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.5 2-5.7 5.7-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.5-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2-5.5-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 3.9.1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.9s0-2.9.1-3.9C4.3 5.5 5.5 4.2 8.1 4.1c1-.1 1.3-.1 3.9-.1z"/></svg></a>
+        <a href="#demo" aria-label="Facebook (Demo)"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg></a>
+        <a href="#demo" aria-label="TikTok (Demo)"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.8a5.7 5.7 0 1 0 4.9 5.6V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a>
+        <a href="#demo" aria-label="YouTube (Demo)"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+        <a href="#demo" aria-label="WhatsApp (Demo)"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Bewertungen</h4>
+      <div class="portals">
+        <a class="portal" href="#bewertungen"><span>Google</span><small>Demo · kein Profil</small></a>
+        <a class="portal" href="#bewertungen"><span>Tripadvisor (Bistro)</span><small>Demo · kein Profil</small></a>
+        <a class="portal" href="#bewertungen"><span>Trustpilot</span><small>Demo · kein Profil</small></a>
+      </div>
+      <p class="small" style="color:rgba(248,245,238,.75);margin-top:8px">Fiktiver Verein: keine Noten, keine erfundenen Zahlen.</p>
+    </div>
+    <div>
+      <h4>Club</h4>
+      <ul>
+        <li><a href="platzbuchung.html">Platzbuchung &amp; Preise</a></li>
+        <li><a href="training.html">Training &amp; Probetraining</a></li>
+        <li><a href="jugend.html">Jugend &amp; Familie</a></li>
+        <li><a href="mitgliedschaft.html">Mitgliedschaft</a></li>
+        <li><a href="partner.html">Partnerbörse</a></li>
+        <li><a href="spielplan.html">Spielplan</a></li>
+        <li><a href="clubhaus.html">Clubhaus &amp; Bistro</a></li>
+        <li><a href="app/">Club-App</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="#" data-consent-open>Cookie-Einstellungen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__bottom"><span>Demo-Webseite eines fiktiven Tennisvereins · alle Namen, Preise und Personen erfunden</span><span>Schriften lokal · keine Fremdanfragen</span></div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-label="Datenschutz-Einstellungen">
+  <b>Nur das Nötigste.</b>
+  <p style="margin:6px 0 0">Diese Seite setzt keine Tracking-Cookies und lädt keine Inhalte von Dritten. Externe Inhalte (z. B. Karten oder Bewertungs-Widgets) würden erst nach deiner Zustimmung geladen.</p>
+  <div class="row"><button class="btn btn--solid" data-consent="ok">Verstanden</button><a class="btn" href="datenschutz.html">Mehr erfahren</a></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/main.js?v=3" defer></script>
+</body>
+</html>
