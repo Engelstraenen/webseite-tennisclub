@@ -1,4 +1,4 @@
-# PROJEKT-MASTERFILE – TENNIS (fiktiver Club, Arbeitsname „TC Rotsand“)
+# PROJEKT-MASTERFILE – TENNIS (fiktiver Club „TC Kreidelinie“)
 Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md) und zum Regelwerk `../REGELWERK-UND-KONZEPTE.md`.
 Ordner: BRANCHEN-WEBSEITEN/02-TENNIS (seit 01.12.2026). Inhalt ist ein ERFUNDENER Club.
 
@@ -27,7 +27,11 @@ GitHub Engelstraenen (gh), sjinn im eingeloggten Chrome.
 Inspiration → 3 Storyboards (Bilder) → Eugens Wahl → 1:1 bauen (Seite + PWA) → mobil prüfen → GitHub Pages → Links + iframe.
 
 ## 7. Befehle
-(folgt beim Bau)
+- Lokal: `cd site && python3 -m http.server 4471` → http://127.0.0.1:4471 (Port 4471 = Tennis)
+- Fotos holen + umwandeln: `python3 tools/hol.py '{"TK-xx":"<url>"}'` (lädt nach medien/roh, ruft tools/assets.py: Unsharp + WebP 1280/2048, Hero/Linie/Terrasse zusätzlich Hochformat -m)
+- Unterseiten neu erzeugen (Kopf/Footer aus index.html): `python3 tools/unterseiten.py`
+- Veröffentlichen: `git push` + `zsh tools/publish.sh` (gh-pages = main:site als ein Commit)
+- Repo: https://github.com/Engelstraenen/webseite-tennisclub · Pages: https://engelstraenen.github.io/webseite-tennisclub/
 
 ## 8. Offene Fragen
 - Clubname: Vorschläge 1 TC Rotsand (Empfehlung), 2 TC Grundlinie 1911, 3 Netzroller e.V., 4 TC Kreidelinie, 5 Tiebreak Club am Hang.
@@ -35,6 +39,11 @@ Inspiration → 3 Storyboards (Bilder) → Eugens Wahl → 1:1 bauen (Seite + PW
 - Demo-Bewertungen sichtbar als Beispiel markieren, keine „Redesign-Konzept“-Kennzeichnung (fiktiver Club).
 
 ## 9. Entschieden
+- 01.12.2026: Storyboard „Mix 2“ = Konzept 1 (Ball/Aufsprung-Fenster) + Konzept 2 (Linien als Navigation) auf grünem Allwetterplatz, Leinen #f1ece2 + Flaschengrün #2e5a44. NIRGENDS ROT (kein Sandplatz, keine roten Bälle/Akzente).
+- 01.12.2026: Alles aus den übrigen Storyboards rein (Ein-Samstag-Tagesleiste + Heatmap, Gäste am Tor, Platzpflege, Feierabend-Doppel, Live-Ergebnisse).
+- 01.12.2026: Gastro = Gastro 3 (Terrasse als Platzplan, Events mit Fotos) + aus Gastro 2 (Tisch nach dem Match mit der Platzbuchung koppeln, Vorbestellung, Push „Tisch bereit“). Gastro 1 (Anzeigetafel-Karte) verworfen.
+- 01.12.2026: Gastro als Einschübe mitten in der Tennis-Geschichte (Schlägerverleih/Tisch danach, Eltern-Kaffee) – alles verknüpft, Unterseiten führen an dieselbe Stelle zurück.
+- 01.12.2026: Clubname „TC Kreidelinie“ (Rotsand passt ohne roten Sand nicht mehr).
 - 01.12.2026: Fiktiver Club statt Netzballverein Velbert (Eugen).
 
 ## 10. Ablage
