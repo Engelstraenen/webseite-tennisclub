@@ -616,3 +616,8 @@ main{position:relative}
   .step{position:static;opacity:1;transform:none;display:none}.step--big{display:block}
   .hawk{display:none}
 }
+.portal small{font-size:14px}
+.check input{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;border:1.5px solid var(--hair);border-radius:12px;background:var(--card) center/22px no-repeat;cursor:pointer;flex:none}
+.check input:checked{background-color:var(--or);border-color:var(--or);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23f8f5ee' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.check input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.check a{display:inline-block;padding:10px 0}

@@ -262,7 +262,7 @@
     const busyT = (n) => ((n * 7 + parseInt(tTime.value, 10)) % 5) === 0;
     tables.forEach(([n, x, y]) => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tbl'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.dataset.n = n;
-      g.innerHTML = `<circle cx="${x}" cy="${y}" r="34"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text>`;
+      g.innerHTML = `<circle cx="${x}" cy="${y}" r="40"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text>`;
       const pick = () => { if (g.classList.contains('busy')) { toast(`Tisch ${n} ist um ${tTime.value} schon reserviert`); return; } sel = n; renderT(); };
       g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       tSvg.appendChild(g);
