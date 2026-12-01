@@ -27,7 +27,7 @@
   $$('.reveal').forEach(el => io.observe(el));
 
   /* ---------- Die Linie + der Ball ---------- */
-  const layer = $('#lineLayer'), draw = $('#lineDraw'), track = $('#lineTrack'), ball = $('#ball'), main = $('#main');
+  const layer = $('#lineLayer'), draw = $('#lineDraw'), track = $('#lineTrack'), ball = $('#ball'), main = $('#opening') || $('#main');
   let samples = [], total = 0, anchors = [], lastAnchor = -1;
   function buildLine() {
     if (!layer) return;
@@ -43,7 +43,7 @@
       const x = mob ? (i % 2 ? 16 : 9) : (i % 2 ? mR : mL);
       pts.push({ x, y }); anchors.push({ y, x, el: s });
     });
-    pts.push({ x: mob ? 12 : W * 0.5, y: H - 10 });
+    if (!$('#opening')) pts.push({ x: mob ? 12 : W * 0.5, y: H - 10 });
     let d = `M${pts[0].x},${pts[0].y}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
@@ -71,7 +71,9 @@
     anchors.forEach((a, i) => { const dy = Math.abs(a.y - s.y); if (dy < 140) { bounce = Math.max(bounce, 1 - dy / 140); near = i; } });
     const lift = Math.sin(bounce * Math.PI) * 26;
     ball.style.transform = `translate(${s.x}px,${s.y - lift}px) scale(${1 + bounce * 0.15})`;
-    ball.style.opacity = s.y > 30 ? 1 : 0;
+    const endY = samples[samples.length - 1].y;
+    ball.style.opacity = s.y > 30 && y < endY + 160 ? 1 : 0;
+    layer.style.opacity = y < endY + 400 ? 1 : 0;
     if (near > -1 && near !== lastAnchor && bounce > 0.92) {
       lastAnchor = near;
       if (!reduce) { const r = document.createElement('div'); r.className = 'ring'; r.style.left = anchors[near].x + 'px'; r.style.top = anchors[near].y + 'px'; main.appendChild(r); setTimeout(() => r.remove(), 1100); }
@@ -260,7 +262,7 @@
     const busyT = (n) => ((n * 7 + parseInt(tTime.value, 10)) % 5) === 0;
     tables.forEach(([n, x, y]) => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tbl'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.dataset.n = n;
-      g.innerHTML = `<circle cx="${x}" cy="${y}" r="26"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text>`;
+      g.innerHTML = `<circle cx="${x}" cy="${y}" r="34"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text>`;
       const pick = () => { if (g.classList.contains('busy')) { toast(`Tisch ${n} ist um ${tTime.value} schon reserviert`); return; } sel = n; renderT(); };
       g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       tSvg.appendChild(g);
@@ -294,6 +296,40 @@
   /* ---------- Hinweis-Banner ---------- */
   const c = $('#consent');
   if (c) { if (!localStorage.getItem('tk-consent')) c.classList.add('is-on'); $$('[data-consent]').forEach(b => b.addEventListener('click', () => { localStorage.setItem('tk-consent', '1'); c.classList.remove('is-on'); })); $$('[data-consent-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); c.classList.add('is-on'); })); }
+
+  /* ================= Geschichte „Dein erster Samstag“ ================= */
+  /* Spielstand */
+  const tally = $('#tally');
+  if (tally) {
+    const chs = $$('[data-score]');
+    let cur = null;
+    const setT = (el) => { if (el === cur) return; cur = el; $('#tallyScore').textContent = el.dataset.score; $('#tallyTime').textContent = el.dataset.time; $('#tallyLbl').textContent = el.dataset.lbl; tally.classList.remove('bump'); void tally.offsetWidth; tally.classList.add('bump'); };
+    const onT = () => { const mid = innerHeight * 0.5; let pick = null; chs.forEach(c => { const r = c.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) pick = c; }); tally.classList.toggle('is-on', scrollY > innerHeight * 0.6 && !!pick); if (pick) setT(pick); };
+    addEventListener('scroll', onT, { passive: true }); onT();
+  }
+  /* Schreibmaschine */
+  $$('[data-type]').forEach(el => {
+    const html = el.innerHTML; const txt = el.textContent; el.innerHTML = '&nbsp;';
+    new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); if (reduce) { el.innerHTML = html; return; } let i = 0; const t = setInterval(() => { i++; el.textContent = txt.slice(0, i); el.insertAdjacentHTML('beforeend', '<span class="cur"></span>'); if (i >= txt.length) { clearInterval(t); el.innerHTML = html; } }, 42); }), { threshold: .6 }).observe(el);
+  });
+  /* Heute frei */
+  const tb = $('#todayBar');
+  if (tb) { const rnd = (s) => { const x = Math.sin(s) * 10000; return x - Math.floor(x); }; const now = new Date().getHours(); for (let h = 7; h <= 21; h++) { let n = 0; for (let c = 1; c <= 6; c++) { const we = [0, 6].includes(new Date().getDay()); const p = .15 + (h >= 17 && h <= 20 ? .45 : 0) + (we && h >= 9 && h <= 13 ? .45 : 0); n += rnd(h * 13 + c * 7) < p; } const a = document.createElement('a'); a.href = 'platzbuchung.html'; a.textContent = h; const past = h < now; a.className = n >= 6 || past ? 'full' : ''; a.style.setProperty('--a', (0.12 + n / 6 * .7).toFixed(2)); a.setAttribute('aria-label', past ? `${h} Uhr vorbei` : `${h} Uhr: ${6 - n} Plätze frei`); tb.appendChild(a); } }
+  /* Erster Ball: Linie → Ball → Hawk-Eye */
+  const first = $('#ersterball');
+  if (first) {
+    const A = $('.first__a', first), Bb = $('.first__b', first), steps = $$('.step', first), hawk = $('#hawk');
+    const onF = () => { const r = first.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); const k = Math.min(3, Math.floor(p * 4)); steps.forEach((s, i) => s.classList.toggle('is-on', i === k)); Bb.style.opacity = Math.min(1, Math.max(0, (p - .3) / .2)); A.style.transform = `scale(${1.08 - p * .08})`; Bb.style.transform = `scale(${1 + Math.max(0, p - .5) * .12})`; hawk.classList.toggle('is-on', p > .72); };
+    addEventListener('scroll', () => requestAnimationFrame(onF), { passive: true }); onF();
+  }
+  /* Chat-Blasen nacheinander */
+  const bubbles = $('#bubbles');
+  if (bubbles) new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); $$('.bub', bubbles).forEach((b, i) => setTimeout(() => b.classList.add('is-on'), reduce ? 0 : 350 + i * 900)); }), { threshold: .4 }).observe(bubbles);
+  /* Zahlen hochzählen */
+  $$('[data-count]').forEach(el => new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); const to = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = reduce ? 0 : 1400; const st = (t) => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = (to * (1 - Math.pow(1 - k, 3))).toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }), { threshold: .5 }).observe(el));
+  /* Terrasse: leichte Parallaxe */
+  const tbg = $('.terr2__bg');
+  if (tbg && !reduce && innerWidth > 640) addEventListener('scroll', () => { const r = tbg.parentElement.getBoundingClientRect(); tbg.style.transform = `translateY(${(r.top * -0.12).toFixed(1)}px)`; }, { passive: true });
 
   /* Mitgliedschafts-Formular (Unterseite) */
   const mf = $('#memForm');

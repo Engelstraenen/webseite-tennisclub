@@ -1,0 +1,220 @@
+<body class="story">
+<a class="sr" href="#ankommen">Zur Geschichte springen</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#start" aria-label="TC Kreidelinie – Start"><img src="assets/logo.svg" alt="" width="36" height="36"><span>TC Kreidelinie</span></a>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Hauptmenü">
+    <a href="platzbuchung.html">Platz buchen</a>
+    <a href="training.html">Training</a>
+    <a href="partner.html">Partnerbörse</a>
+    <a href="jugend.html">Jugend &amp; Familie</a>
+    <a href="mitgliedschaft.html">Mitglied werden</a>
+    <a href="spielplan.html">Spielplan</a>
+    <a href="clubhaus.html">Clubhaus</a>
+    <a href="#bewertungen">Bewertungen</a>
+    <a class="btn" href="app/">Club-App</a>
+  </nav>
+</header>
+
+<!-- Spielstand: der rote Faden der Geschichte -->
+<div class="tally" id="tally" aria-live="polite" aria-label="Spielstand deines Samstags">
+  <span class="tally__time" id="tallyTime">10:58</span>
+  <span class="tally__score" id="tallyScore">0 : 0</span>
+  <span class="tally__lbl" id="tallyLbl">Anstoß</span>
+</div>
+
+<main id="main">
+<div class="opening" id="opening">
+<svg class="line-layer" id="lineLayer" aria-hidden="true"><path class="track" id="lineTrack"/><path class="draw" id="lineDraw"/></svg>
+<div class="ball" id="ball" aria-hidden="true"><i></i></div>
+
+<!-- 0 · Anstoß -->
+<section class="hero" id="start" data-anchor data-score="0 : 0" data-time="10:58" data-lbl="Anstoß">
+  <picture>
+    <source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/hero-m.webp">
+    <img src="assets/img/hero-1920.webp" srcset="assets/img/hero-1920.webp 1920w, assets/img/hero-2048.webp 2048w" sizes="100vw" alt="Vier grüne Allwetterplätze zwischen hohen Bäumen, daneben das helle Holz-Clubhaus" fetchpriority="high" width="2048" height="1136">
+  </picture>
+  <span class="concept-badge">Demo · fiktiver Verein</span>
+  <div class="hero__in">
+    <span class="eyebrow fade-up d1" style="color:#e9f1e6">Eine Geschichte in einem Satz Tennis</span>
+    <h1 class="fade-up d2">Dein erster <em>Samstag.</em></h1>
+    <p class="lead fade-up d3">Kein Mitglied, kein Schläger, seit der Schule nicht mehr gespielt. Egal. Scroll durch einen Tag bei uns – Punkt für Punkt.</p>
+    <div class="hero__cta fade-up d4">
+      <a class="btn btn--solid" href="platzbuchung.html">Platz buchen – auch als Gast <span class="arr">→</span></a>
+      <a class="btn btn--light" href="#ankommen">Geschichte starten ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · 15:0 Ankommen -->
+<section class="ch ch--gate" id="ankommen" data-anchor data-score="15 : 0" data-time="10:58" data-lbl="Ankommen">
+  <div class="gate">
+    <div class="gate__img reveal"><img src="assets/img/gaeste-2048.webp" srcset="assets/img/gaeste-1280.webp 1280w, assets/img/gaeste-2048.webp 2048w" sizes="(max-width:900px) 200vw, 60vw" alt="Zwei Freunde mit Schlägern kommen als Gäste am Clubtor an" loading="lazy" width="2048" height="1136"></div>
+    <div class="gate__txt">
+      <span class="clock">10:58 · 15 : 0</span>
+      <h2 class="type" data-type>Du stehst am Tor. <em>Es ist offen.</em></h2>
+      <p class="lead reveal">Gebucht hast du gestern Abend auf dem Sofa, als Gast. Der Torcode kam aufs Handy. Vier Ziffern – und du bist drin.</p>
+      <div class="today reveal" id="today" aria-label="Heute freie Plätze">
+        <b>Heute noch frei</b>
+        <div class="today__bar" id="todayBar"></div>
+        <a class="more" href="platzbuchung.html">Stunde wählen &amp; buchen →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · 30:0 Schläger -->
+<section class="ch ch--rack" id="schlaeger" data-anchor data-score="30 : 0" data-time="11:02" data-lbl="Schläger leihen">
+  <div class="rack__head">
+    <span class="clock">11:02 · 30 : 0</span>
+    <h2>Kein Schläger? <em>Such dir einen aus.</em></h2>
+    <p class="lead">Am Bistro-Tresen hängt die Wand. Was du mit dem Platz mitgebucht hast, liegt schon bereit. Wisch durch:</p>
+  </div>
+  <div class="rack" id="rack" tabindex="0" aria-label="Verleih, waagerecht wischen">
+    <article class="item item--wide"><img src="assets/img/schlaeger-1280.webp" alt="Schläger-Wand und Bespannmaschine am Bistro-Tresen" loading="lazy" width="1280" height="710"><div><b>Die Wand am Tresen</b><span class="small">Abholen, spielen, zurückhängen. Bespannung in 24 h.</span></div></article>
+    <article class="item"><img src="assets/img/rk-allround-800.webp" alt="Weiß-graphitfarbener Leihschläger für Erwachsene" loading="lazy" width="800" height="800"><div><b>Allround-Schläger</b><span class="small">Für Einsteiger und Wiedereinsteiger, 280 g</span><span class="price">3 €</span></div></article>
+    <article class="item"><img src="assets/img/rk-junior-800.webp" alt="Junior-Schläger mit weichen Kinderbällen" loading="lazy" width="800" height="800"><div><b>Junior 25"</b><span class="small">Für Kinder von 8 bis 10 Jahren, mit Softbällen</span><span class="price">2 €</span></div></article>
+    <article class="item"><img src="assets/img/rk-maschine-800.webp" alt="Ballmaschine mit vollem Ballkorb auf dem grünen Platz" loading="lazy" width="800" height="800"><div><b>Ballmaschine</b><span class="small">Steht bei Ankunft auf deinem Platz</span><span class="price">8 € / Std.</span></div></article>
+    <article class="item"><img src="assets/img/rk-baelle-800.webp" alt="Dose mit vier gelben Tennisbällen und Handtuch" loading="lazy" width="800" height="800"><div><b>Dose Bälle</b><span class="small">4 neue Bälle zum Mitnehmen</span><span class="price">5 €</span></div></article>
+    <a class="item item--cta" href="platzbuchung.html#buchen"><b>Mit dem Platz mitbuchen</b><span>Plus-Knopf in der Buchung →</span></a>
+  </div>
+</section>
+
+<!-- 3 · 40:0 Erster Ball (Sticky-Szene: Linie → Ball → Hawk-Eye) -->
+<section class="ch ch--first" id="ersterball" data-anchor data-score="40 : 0" data-time="11:05" data-lbl="Erster Ball">
+  <div class="first__stick">
+    <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/linie-m.webp"><img class="first__a" src="assets/img/linie-2048.webp" srcset="assets/img/linie-1280.webp 1280w, assets/img/linie-2048.webp 2048w" sizes="100vw" alt="Linienwagen zieht eine frische weiße Linie" loading="lazy" width="2048" height="1136"></picture>
+    <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/aufsprung-m.webp"><img class="first__b" src="assets/img/aufsprung-2048.webp" srcset="assets/img/aufsprung-1280.webp 1280w, assets/img/aufsprung-2048.webp 2048w" sizes="100vw" alt="Ein Tennisball springt genau auf der weißen Grundlinie auf" loading="lazy" width="2048" height="1136"></picture>
+    <div class="hawk" id="hawk" aria-hidden="true"><svg viewBox="0 0 200 120"><path d="M0 70H200" stroke="#fff" stroke-width="6"/><ellipse cx="104" cy="66" rx="20" ry="11" fill="none" stroke="#dfe36a" stroke-width="3"/></svg><span>IN</span></div>
+    <div class="first__txt">
+      <span class="clock" style="color:#e9f1e6">11:05 · 40 : 0</span>
+      <p class="step is-on" data-s="0">Heute Morgen um sieben hat der Platzwart die Linien frisch gezogen.</p>
+      <p class="step" data-s="1">Dein erster Aufschlag seit Jahren.</p>
+      <p class="step" data-s="2">Er landet auf der Linie.</p>
+      <p class="step step--big" data-s="3">Linie ist drin.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 4 · Spiel: Trainer -->
+<section class="ch ch--coach" id="trainer" data-score="Spiel" data-time="11:40" data-lbl="Probetraining">
+  <div class="coach2">
+    <div class="coach2__img reveal"><img src="assets/img/training-2048.webp" srcset="assets/img/training-1280.webp 1280w, assets/img/training-2048.webp 2048w" sizes="(max-width:900px) 200vw, 55vw" alt="Trainerin spielt einer Einsteigerin Bälle aus dem Korb zu" loading="lazy" width="2048" height="1136"></div>
+    <div class="coach2__txt">
+      <span class="clock">11:40 · Spiel</span>
+      <h2>Lena hat zugeschaut. <em>Und kommt rüber.</em></h2>
+      <p class="lead">„Dein Aufschlag ist gut, nur der Ballwurf zu tief.“ Zehn Minuten später sitzt er. Die erste Stunde bei unseren Trainern kostet nichts.</p>
+      <ul class="names"><li><b>Lena</b> Einsteiger &amp; Damen</li><li><b>Marco</b> Technik &amp; Medenspiel</li><li><b>Jonas</b> Kinder 4–10</li></ul>
+      <a class="btn btn--solid" href="training.html">Kostenloses Probetraining <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Satz 1:0 Partner (Chat) -->
+<section class="ch ch--chat" id="partner" data-score="1 : 0 Sätze" data-time="12:30" data-lbl="Partner gefunden">
+  <div class="chat2">
+    <div class="chat2__img reveal"><img src="assets/img/netz-1280.webp" srcset="assets/img/netz-1280.webp 1280w, assets/img/netz-2048.webp 2048w" sizes="(max-width:900px) 200vw, 45vw" alt="Zwei Spieler geben sich am Netz die Hand" loading="lazy" width="2048" height="1136"></div>
+    <div>
+      <span class="clock">12:30 · 1 : 0 Sätze</span>
+      <h2>Am Netz: <em>Anna, LK 17.</em></h2>
+      <div class="bubbles" id="bubbles" aria-label="Nachrichten aus der Partnerbörse">
+        <p class="bub bub--in">Spielst du auch Doppel? Uns fehlt eine Vierte für Mittwoch.</p>
+        <p class="bub bub--out">Gern! Ich bin aber eher LK 20.</p>
+        <p class="bub bub--in">Passt – die Börse hat dich mir ja vorgeschlagen 😄</p>
+        <p class="bub bub--in">19 Uhr, Platz 2 ist frei. Ich buch ihn.</p>
+        <p class="bub bub--sys">Platz 2 · Mi 19:00 · gebucht</p>
+      </div>
+      <a class="more" href="partner.html">So funktioniert die Partnerbörse →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · 2:0 Familie (Spielfeld wächst) -->
+<section class="ch ch--kids" id="kinder" data-score="2 : 0 Sätze" data-time="13:00" data-lbl="Die Kinder">
+  <div class="kids2">
+    <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/kinder-m.webp"><img class="kids2__bg" src="assets/img/kinder-2048.webp" srcset="assets/img/kinder-1280.webp 1280w, assets/img/kinder-2048.webp 2048w" sizes="100vw" alt="Kindertraining mit Minifeldern und weichen Bällen" loading="lazy" width="2048" height="1136"></picture>
+    <div class="kids2__card reveal">
+      <span class="clock">13:00 · 2 : 0 Sätze</span>
+      <h2>Nebenan spielt <em>deine Tochter.</em></h2>
+      <p class="small">Auf einem Feld in ihrer Größe. Wähl das Alter – das Feld wächst mit.</p>
+      <div class="agepick" id="agePick" role="group" aria-label="Alter des Kindes"></div>
+      <svg viewBox="0 0 260 130" id="kidSvg" role="img" aria-label="Spielfeldgröße im Vergleich zum Großfeld"><rect class="fullc" x="10" y="10" width="240" height="110" rx="2"/><rect class="kidc" id="kidRect" x="75" y="37" width="110" height="56" rx="2"/><line x1="130" y1="5" x2="130" y2="125" stroke="rgba(36,38,42,.5)" stroke-width="2" stroke-dasharray="3 3"/></svg>
+      <div id="kidRes" class="kids2__res"></div>
+      <a class="more" href="jugend.html">Ballschule, Teams &amp; Feriencamps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · 3:0 Terrasse -->
+<section class="ch ch--terrace" id="terrasse" data-score="3 : 0 Sätze" data-time="14:00" data-lbl="Terrasse">
+  <div class="terr2">
+    <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/terrasse-m.webp"><img class="terr2__bg" src="assets/img/terrasse-2048.webp" srcset="assets/img/terrasse-1280.webp 1280w, assets/img/terrasse-2048.webp 2048w" sizes="100vw" alt="Holzterrasse des Clubhauses mit Gästen über den grünen Plätzen" loading="lazy" width="2048" height="1136"></picture>
+    <div class="terr2__card reveal">
+      <span class="clock">14:00 · 3 : 0 Sätze</span>
+      <h2>Und dann: <em>Terrasse.</em></h2>
+      <p>Den Tisch hast du mit dem Platz gebucht. Die Apfelschorle steht kalt, der Flammkuchen kommt in zehn Minuten.</p>
+      <ul class="ticker" aria-label="Heute auf der Karte"><li>Flammkuchen 11,50</li><li>Match-Bowl 13,90</li><li>Clubschnitzel 16,50</li><li>Kuchen vom Blech 4,50</li></ul>
+      <a class="btn btn--solid" href="clubhaus.html">Tisch im Terrassenplan wählen <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Satz: Mitglied (Zahlenband) -->
+<section class="ch ch--band" id="mitglied" data-score="Satz" data-time="17:00" data-lbl="Mitglied werden?">
+  <div class="band">
+    <span class="clock" style="color:#e9f1e6">17:00 · Satz</span>
+    <h2>Auf dem Heimweg <em>rechnest du nach.</em></h2>
+    <div class="nums">
+      <div class="num"><b data-count="20">0</b><span>€ pro Gaststunde</span></div>
+      <div class="num"><b data-count="240">0</b><span>€ Mitglied im Jahr</span></div>
+      <div class="num"><b data-count="12">0</b><span>Stunden – ab da lohnt es sich</span></div>
+      <div class="num"><b data-count="1.5" data-dec="1">0</b><span>Mio. Mitglieder im DTB – Tendenz steigend*</span></div>
+    </div>
+    <div class="band__cta"><a class="btn btn--light" href="mitgliedschaft.html">Familienbeitrag &amp; Schnupperjahr rechnen <span class="arr">→</span></a></div>
+    <p class="src" style="color:rgba(248,245,238,.7)">* DTB-Geschäftsbericht 2025: erstmals seit 2012 über 1,5 Mio. Mitglieder. Beiträge = Beispielwerte des fiktiven Vereins.</p>
+  </div>
+</section>
+
+<!-- 9 · Match: App -->
+<section class="ch ch--app" id="app" data-score="Match" data-time="19:00" data-lbl="Nächsten Samstag?">
+  <div class="wrap app">
+    <div class="phone reveal" aria-hidden="true">
+      <div class="phone__screen">
+        <div class="phone__bar"><span>19:00</span><span>●●●</span></div>
+        <div class="phone__head">Nächster Samstag</div>
+        <div class="phone__body">
+          <div class="mini"><b>Platz 3 · 11:00</b>Gebucht · Torcode 4 8 1 7</div>
+          <div class="mini"><b>Belegung Samstag</b><div class="mini-grid" id="miniGrid"></div></div>
+          <div class="mini"><b>Anna</b>Mittwoch 19:00 steht – bis dann!</div>
+          <div class="mini"><b>Tisch 2</b>ab 12:00 reserviert</div>
+        </div>
+        <div class="phone__tabs"><span class="on">Buchen</span><span>Partner</span><span>Spielplan</span><span>Ausweis</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="clock">19:00 · Match</span>
+      <h2 style="margin:12px 0">Nächsten Samstag <em>wieder?</em></h2>
+      <p class="lead">Die Club-App kommt ohne App-Store aufs Handy: Platz buchen, Partner, Spielplan, Ausweis. Einmal öffnen, „Zum Startbildschirm“ – fertig.</p>
+      <div class="hero__cta" style="margin-top:18px"><a class="btn btn--solid" href="app/">App öffnen <span class="arr">→</span></a><a class="btn" href="spielplan.html">Spielplan &amp; Mannschaften</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Bewertungen (immer ganz unten) -->
+<section class="sec reviews" id="bewertungen">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="eyebrow">Bewertungen</span>
+      <h2>Was Gäste <em>sagen würden.</em></h2>
+    </div>
+    <div class="rev-stage" id="revStage">
+      <div class="rev is-on"><blockquote>„Wir haben spontan am Sonntag gebucht, waren zehn Minuten später auf dem Platz und danach noch zwei Stunden auf der Terrasse.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+      <div class="rev"><blockquote>„Unsere Tochter wollte nach der ersten Ballschule gar nicht mehr nach Hause.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+      <div class="rev"><blockquote>„Über die Partnerbörse habe ich endlich eine feste Doppelrunde gefunden.“</blockquote><span class="tag">Beispiel · noch keine echte Bewertung</span></div>
+    </div>
+    <p class="rev-note">Dies ist die Demo eines fiktiven Vereins. Es gibt keine echten Bewertungen; die Texte oben sind selbst geschriebene Beispiele. Im Livebetrieb würden hier die echten Profile (z. B. Google) nach Einwilligung eingeblendet – mit Hinweis, ob und wie Bewertungen geprüft werden.</p>
+  </div>
+</section>
+</main>

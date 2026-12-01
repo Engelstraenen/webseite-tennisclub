@@ -9,8 +9,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=4">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body class="sub">
 <header class="top is-solid" id="top">
@@ -27,7 +27,29 @@
   <h1 style="font-size:clamp(40px,6vw,86px);margin-top:14px;max-width:16ch">Das passende Match <em>ist schon im Club.</em></h1>
   <p class="lead" style="margin-top:18px">Die Börse bringt Menschen zusammen, die ungefähr gleich stark spielen und zur selben Zeit können.</p>
 </section>
-<div class="sub-img reveal"><img src="assets/img/seitenwechsel-2048.webp" srcset="assets/img/seitenwechsel-1280.webp 1280w, assets/img/seitenwechsel-2048.webp 2048w" sizes="92vw" alt="Vier Doppelspieler sitzen beim Seitenwechsel auf der Bank" width="2048" height="1136" fetchpriority="high"></div>
+<div class="sub-img reveal"><img src="assets/img/seitenwechsel-2048.webp" srcset="assets/img/seitenwechsel-1280.webp 1280w, assets/img/seitenwechsel-2048.webp 2048w" sizes="(max-width:900px) 200vw, 92vw" alt="Vier Doppelspieler sitzen beim Seitenwechsel auf der Bank" width="2048" height="1136" fetchpriority="high"></div>
+<section class="sec" id="partner" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Netz</span>
+      <h2>Kein Partner? <em>Gibt's nicht mehr.</em></h2>
+      <p class="lead">Stell ein, wie stark du spielst und wann du Zeit hast. Die Börse zeigt nur Leute, mit denen ein gutes Match wahrscheinlich ist.</p>
+    </div>
+    <div class="partner">
+      <div>
+        
+        <div class="filters reveal">
+          <div><label for="pLk"><b>Meine Leistungsklasse: <span id="pLkOut">LK 18</span></b></label><input class="range" type="range" id="pLk" min="1" max="25" value="18"></div>
+          <div class="seg" role="group" aria-label="Spielform"><button type="button" aria-pressed="true" data-form="alle">Alle</button><button type="button" aria-pressed="false" data-form="Einzel">Einzel</button><button type="button" aria-pressed="false" data-form="Doppel">Doppel</button></div>
+          <div class="seg" role="group" aria-label="Zeit"><button type="button" aria-pressed="true" data-zeit="alle">Jederzeit</button><button type="button" aria-pressed="false" data-zeit="morgens">Morgens</button><button type="button" aria-pressed="false" data-zeit="abends">Abends</button></div>
+          <p><span class="count" id="pCount">0</span> passende Partner (± 3 LK)</p>
+        </div>
+      </div>
+      <div class="people" id="people" aria-live="polite"></div>
+    </div>
+    <p class="demo-note">Demo-Profile ohne echte Personen. In der Club-App sehen nur Mitglieder und registrierte Gäste die Börse.</p>
+  </div>
+</section>
 <section class="sec"><div class="wrap">
   <ol class="steps">
     <li class="reveal"><span><b>Profil in 30 Sekunden</b><br><span class="small">Leistungsklasse, Einzel oder Doppel, bevorzugte Zeiten. Mehr nicht.</span></span></li>
@@ -103,6 +125,6 @@
   <div class="row"><button class="btn btn--solid" data-consent="ok">Verstanden</button><a class="btn" href="datenschutz.html">Mehr erfahren</a></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/main.js?v=4" defer></script>
+<script src="assets/main.js?v=6" defer></script>
 </body>
 </html>

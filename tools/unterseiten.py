@@ -6,7 +6,7 @@ S = f'{B}/site'
 idx = open(f'{S}/index.html', encoding='utf-8').read()
 footer = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#start"', 'href="index.html"').replace('href="#bewertungen"', 'href="index.html#bewertungen"')
 consent = re.search(r'<div class="consent".*?</div>\n<div class="toast"[^>]*></div>', idx, re.S).group(0)
-V = '?v=4'
+V = '?v=6'
 
 def head(title, desc):
     return f'''<!doctype html>
@@ -52,7 +52,7 @@ def tail(nxt, pause):
 '''
 
 def hero(back, back_txt, eyebrow, h1, lead, img, alt):
-    pic = f'''<div class="sub-img reveal"><img src="assets/img/{img}-2048.webp" srcset="assets/img/{img}-1280.webp 1280w, assets/img/{img}-2048.webp 2048w" sizes="92vw" alt="{alt}" width="2048" height="1136" fetchpriority="high"></div>''' if img else ''
+    pic = f'''<div class="sub-img reveal"><img src="assets/img/{img}-2048.webp" srcset="assets/img/{img}-1280.webp 1280w, assets/img/{img}-2048.webp 2048w" sizes="(max-width:900px) 200vw, 92vw" alt="{alt}" width="2048" height="1136" fetchpriority="high"></div>''' if img else ''
     return f'''
 <section class="sub-hero">
   <a class="back" href="{back}">← {back_txt}</a>
@@ -240,7 +240,37 @@ legal = {
 <h2>Hosting</h2><p>Die Demo liegt auf GitHub Pages. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten (z. B. IP-Adresse).</p>
 </div></section>''')}
 
+# --- Ausführliche Bausteine (früher auf der Startseite) je Unterseite ---
+BL = f'{B}/tools/bloecke'
+def blk(name):
+    return open(f'{BL}/{name}.html', encoding='utf-8').read()
+def strip_div(html, cls_start):
+    """entfernt das erste <div class="{cls_start}..."> … </div> (ein Element ohne verschachtelte divs)"""
+    i = html.find(f'<div class="{cls_start}')
+    if i < 0: return html
+    j = html.find('</div>', i) + len('</div>')
+    return html[:i] + html[j:]
+BLOCKS = {}
+b = blk('buchen')
+b = strip_div(b, 'window'); b = strip_div(b, 'photo reveal')
+BLOCKS['platzbuchung'] = b
+b = blk('training'); b = re.sub(r'<div class="split">.*?</div>\s*</div>', '', b, count=1, flags=re.S)
+BLOCKS['training'] = b
+b = blk('partner'); b = strip_div(b, 'photo reveal')
+BLOCKS['partner'] = b
+b = blk('jugend').replace('assets/img/kinder-1280.webp" srcset="assets/img/kinder-1280.webp 1280w, assets/img/kinder-2048.webp 2048w"', 'assets/img/eltern-kaffee-1280.webp" srcset="assets/img/eltern-kaffee-1280.webp 1280w, assets/img/eltern-kaffee-2048.webp 2048w"').replace('alt="Kindertraining mit Minifeldern und weichen Bällen"', 'alt="Eltern mit Cappuccino auf der Terrasse schauen dem Kindertraining zu"')
+BLOCKS['jugend'] = b
+BLOCKS['mitgliedschaft'] = blk('mitglied')
+BLOCKS['spielplan'] = blk('samstag')
+b = blk('clubhaus')
+b = re.sub(r'<picture><source media="\(max-width:700px\)" srcset="assets/img/terrasse-m.webp">.*?</picture>', '<img src="assets/img/kueche-2048.webp" srcset="assets/img/kueche-1280.webp 1280w, assets/img/kueche-2048.webp 2048w" sizes="92vw" alt="Koch richtet in der hellen Clubhaus-Küche einen Salat an" loading="lazy" width="2048" height="1136">', b, count=1, flags=re.S)
+BLOCKS['clubhaus'] = b
+
 for name, ((title, desc), body, nxt, pause) in pages.items():
+    if name == 'clubhaus':
+        body = re.sub(r'<div class="sub-img reveal">.*?</div>', '', body, count=1, flags=re.S)
+    if name in BLOCKS:
+        body = body.replace('\n<section class="sec">', '\n' + BLOCKS[name] + '\n<section class="sec">', 1)
     open(f'{S}/{name}.html', 'w', encoding='utf-8').write(head(title, desc) + body + tail(nxt, pause))
 for name, (title, body) in legal.items():
     html = head(title, title) + f'<section class="sub-hero"><a class="back" href="index.html">← Zur Startseite</a><h1 style="font-size:clamp(40px,6vw,80px)">{title}</h1></section>' + body + f'</main>\n{footer}\n{consent}\n<script src="assets/main.js{V}" defer></script>\n</body>\n</html>\n'

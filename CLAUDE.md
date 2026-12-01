@@ -29,7 +29,9 @@ Inspiration → 3 Storyboards (Bilder) → Eugens Wahl → 1:1 bauen (Seite + PW
 ## 7. Befehle
 - Lokal: `cd site && python3 -m http.server 4471` → http://127.0.0.1:4471 (Port 4471 = Tennis)
 - Fotos holen + umwandeln: `python3 tools/hol.py '{"TK-xx":"<url>"}'` (lädt nach medien/roh, ruft tools/assets.py: Unsharp + WebP 1280/2048, Hero/Linie/Terrasse zusätzlich Hochformat -m)
-- Unterseiten neu erzeugen (Kopf/Footer aus index.html): `python3 tools/unterseiten.py`
+- Startseite bauen: `python3 tools/build_index.py` (Text in tools/index_body.html, Version tools/version.txt)
+- Unterseiten neu erzeugen (Kopf/Footer aus index.html, Bausteine aus tools/bloecke/): `python3 tools/unterseiten.py`
+- Prüfen: `python3 tools/dubletten.py` und `python3 ~/.claude/tools/mobil_check.py http://127.0.0.1:4471/ <ordner>`
 - Veröffentlichen: `git push` + `zsh tools/publish.sh` (gh-pages = main:site als ein Commit)
 - Repo: https://github.com/Engelstraenen/webseite-tennisclub · Pages: https://engelstraenen.github.io/webseite-tennisclub/
 
@@ -43,6 +45,7 @@ Inspiration → 3 Storyboards (Bilder) → Eugens Wahl → 1:1 bauen (Seite + PW
 - 01.12.2026: Alles aus den übrigen Storyboards rein (Ein-Samstag-Tagesleiste + Heatmap, Gäste am Tor, Platzpflege, Feierabend-Doppel, Live-Ergebnisse).
 - 01.12.2026: Gastro = Gastro 3 (Terrasse als Platzplan, Events mit Fotos) + aus Gastro 2 (Tisch nach dem Match mit der Platzbuchung koppeln, Vorbestellung, Push „Tisch bereit“). Gastro 1 (Anzeigetafel-Karte) verworfen.
 - 01.12.2026: Gastro als Einschübe mitten in der Tennis-Geschichte (Schlägerverleih/Tisch danach, Eltern-Kaffee) – alles verknüpft, Unterseiten führen an dieselbe Stelle zurück.
+- 01.12.2026 (nachm.): Startseite = Geschichte „Dein erster Samstag“ mit Spielstand-Anzeige, jede Station eigene Form, Ball/Linie nur auf den ersten 3 Stationen, Details auf Unterseiten (Eugen: „langweilig, keine Story“).
 - 01.12.2026: Clubname „TC Kreidelinie“ (Rotsand passt ohne roten Sand nicht mehr).
 - 01.12.2026: Fiktiver Club statt Netzballverein Velbert (Eugen).
 

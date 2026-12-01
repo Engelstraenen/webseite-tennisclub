@@ -1,0 +1,38 @@
+<section class="sec" id="buchen" data-anchor>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <span class="chap-no">Grundlinie</span>
+      <h2>Spielen, wann es passt. <em>Auch ohne Mitgliedschaft.</em></h2>
+      <p class="lead">Tag wählen, freie Stunde antippen, Platz aussuchen. Die Leiste zeigt, wie voll der Tag ist – grüne Felder sind frei.</p>
+    </div>
+    <div class="book">
+      <div class="book__media">
+        <div class="window" data-window><img src="assets/img/aufsprung-1280.webp" srcset="assets/img/aufsprung-1280.webp 1280w, assets/img/aufsprung-2048.webp 2048w" sizes="(max-width:1000px) 200vw, 45vw" alt="Ein Tennisball springt genau auf der weißen Grundlinie auf" loading="lazy" width="2048" height="1136"></div>
+        <div class="photo reveal"><img src="assets/img/gaeste-1280.webp" srcset="assets/img/gaeste-1280.webp 1280w, assets/img/gaeste-2048.webp 2048w" sizes="(max-width:1000px) 200vw, 45vw" alt="Zwei Freunde mit Schlägern kommen als Gäste am Clubtor an" loading="lazy" width="2048" height="1136"></div>
+        <p class="small">Gäste zahlen pro Stunde, Mitglieder spielen frei. Leihschläger, Bälle und die Ballmaschine bucht man gleich mit – alles liegt am Bistro-Tresen bereit.</p>
+      </div>
+      <form class="book__panel" id="bookForm" novalidate>
+        <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
+        <div class="heat" id="heat" role="group" aria-label="Uhrzeit wählen"></div>
+        <div class="heat-legend"><span>07 Uhr</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(46,90,68,.12)"></i> frei · <i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2e5a44"></i> voll</span><span>21 Uhr</span></div>
+        <p style="margin:18px 0 0;font-weight:700" id="slotTxt">Platz wählen</p>
+        <div class="courts" id="courts" role="group" aria-label="Platz wählen"></div>
+        <div class="seg" role="group" aria-label="Ich spiele als">
+          <button type="button" aria-pressed="true" data-who="gast">Gast</button>
+          <button type="button" aria-pressed="false" data-who="mitglied">Mitglied</button>
+        </div>
+        <div class="field"><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" required placeholder="Vor- und Nachname"></div>
+        <fieldset class="rent" id="rent"><legend>Verleih mitbuchen</legend>
+          <div class="rent__row" data-r="Leihschläger" data-p="3" data-max="4"><span><b>Leihschläger</b><small>3 € · liegt am Bistro-Tresen bereit</small></span><span class="qty"><button type="button" aria-label="weniger Leihschläger">−</button><output>0</output><button type="button" aria-label="mehr Leihschläger">+</button></span></div>
+          <div class="rent__row" data-r="Dose Bälle" data-p="5" data-max="3"><span><b>Dose Bälle (4 Stück)</b><small>5 € · neu, zum Mitnehmen</small></span><span class="qty"><button type="button" aria-label="weniger Bälle">−</button><output>0</output><button type="button" aria-label="mehr Bälle">+</button></span></div>
+          <div class="rent__row" data-r="Ballmaschine" data-p="8" data-max="1"><span><b>Ballmaschine</b><small>8 € pro Stunde · steht bei Ankunft auf dem Platz</small></span><span class="qty"><button type="button" aria-label="Ballmaschine abwählen">−</button><output>0</output><button type="button" aria-label="Ballmaschine dazubuchen">+</button></span></div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="bTable" checked> Terrassentisch für nach dem Match reservieren</label>
+        <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
+        <div class="book__sum"><span><span class="small">Summe</span><br><strong id="bSum">20 €</strong></span><button class="btn btn--solid" type="submit">Verbindlich buchen <span class="arr">→</span></button></div>
+        <p class="demo-note">Demo: Belegung und Preise sind Beispielwerte, es wird nichts gesendet.</p>
+        <div class="ok" id="bookOk" role="status" aria-live="polite"><p class="small">Gebucht – dein Torcode</p><div class="code" id="bCode">–</div><p class="small" id="bOkTxt"></p><button type="button" class="btn" id="bAgain">Noch einen Platz buchen</button></div>
+      </form>
+    </div>
+  </div>
+</section>
