@@ -6,7 +6,7 @@ S = f'{B}/site'
 idx = open(f'{S}/index.html', encoding='utf-8').read()
 footer = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#start"', 'href="index.html"').replace('href="#bewertungen"', 'href="index.html#bewertungen"')
 consent = re.search(r'<div class="consent".*?</div>\n<div class="toast"[^>]*></div>', idx, re.S).group(0)
-V = '?v=12'
+V = '?v=14'
 
 def head(title, desc):
     return f'''<!doctype html>
@@ -61,6 +61,10 @@ def hero(back, back_txt, eyebrow, h1, lead, img, alt):
   <p class="lead" style="margin-top:18px">{lead}</p>
 </section>
 {pic}'''
+
+BL = f'{B}/tools/bloecke'
+def blk(name):
+    return open(f'{BL}/{name}.html', encoding='utf-8').read()
 
 pages = {}
 
@@ -201,7 +205,7 @@ document.querySelectorAll('#teamSeg button').forEach(b=>b.addEventListener('clic
  ('index.html#clubhaus', 'Gegenüber: Clubhaus & Terrasse', 'Nach dem Match auf die Terrasse.'), ('clubhaus.html', 'Grillabend nach dem Heimspiel', 'Gäste und Gegner willkommen.'))
 
 pages['clubhaus'] = (('Clubhaus & Bistro', 'Ganze Karte, Allergene, Öffnungszeiten, Feiern im Clubhaus.'),
- hero('index.html#clubhaus', 'Zurück zur Terrasse', 'Gegenüber · Clubhaus', 'Frisch gekocht, <em>mit Blick aufs Spiel.</em>', 'Offen für alle – mit oder ohne Schläger. Unsere Küche kocht frisch, die Terrasse hat 8 Tische und den besten Blick auf Platz 1.', 'kueche', 'Koch richtet in der hellen Clubhaus-Küche einen Salat an') + '''
+ blk('clubhaus_story') + '''
 <section class="sec"><div class="wrap">
   <div class="split">
     <div class="reveal"><h2 style="font-size:clamp(30px,3.4vw,48px)">Karte</h2>
@@ -218,7 +222,7 @@ pages['clubhaus'] = (('Clubhaus & Bistro', 'Ganze Karte, Allergene, Öffnungszei
       <div class="events"><div class="event"><span class="d">Mo–Fr</span><span><b>15–22 Uhr</b><br><span class="small">Küche bis 21 Uhr</span></span></div><div class="event"><span class="d">Sa/So</span><span><b>9–22 Uhr</b><br><span class="small">Sonntags Brunch 10–13 Uhr</span></span></div></div>
       <h2 style="font-size:clamp(30px,3.4vw,48px);margin-top:36px">Feiern im Clubhaus</h2>
       <p class="lead">Geburtstage, Firmenturniere, Saisonabschluss: bis 60 Gäste innen, 40 auf der Terrasse – auf Wunsch mit Schnuppertennis für alle.</p>
-      <a class="btn btn--solid" href="index.html#clubhaus">Tisch im Plan wählen <span class="arr">→</span></a>
+      <a class="btn btn--solid" href="#plan">Tisch im Plan wählen <span class="arr">→</span></a>
     </div>
   </div>
   <p class="demo-note">Fiktives Bistro: Karte, Preise und Allergene sind Beispiele.</p>
@@ -267,11 +271,13 @@ b = re.sub(r'<picture><source media="\(max-width:700px\)" srcset="assets/img/ter
 BLOCKS['clubhaus'] = b
 
 for name, ((title, desc), body, nxt, pause) in pages.items():
-    if name == 'clubhaus':
-        body = re.sub(r'<div class="sub-img reveal">.*?</div>', '', body, count=1, flags=re.S)
-    if name in BLOCKS:
+    if name in BLOCKS and name != 'clubhaus':
         body = body.replace('\n<section class="sec">', '\n' + BLOCKS[name] + '\n<section class="sec">', 1)
-    open(f'{S}/{name}.html', 'w', encoding='utf-8').write(head(title, desc) + body + tail(nxt, pause))
+    h, t = head(title, desc), tail(nxt, pause)
+    if name == 'clubhaus':
+        h = h.replace('</head>', f'<link rel="stylesheet" href="assets/clubhaus.css{V}">\n<link rel="preload" as="image" href="assets/img/cl-weg-1280.webp" fetchpriority="high">\n</head>').replace('<header class="top is-solid"', '<header class="top"')
+        t = t.replace('<script src="assets/main.js', f'<script src="assets/clubhaus.js{V}" defer></script>\n<script src="assets/main.js')
+    open(f'{S}/{name}.html', 'w', encoding='utf-8').write(h + body + t)
 for name, (title, body) in legal.items():
     html = head(title, title) + f'<section class="sub-hero"><a class="back" href="index.html">← Zur Startseite</a><h1 style="font-size:clamp(40px,6vw,80px)">{title}</h1></section>' + body + f'</main>\n{footer}\n{consent}\n<script src="assets/main.js{V}" defer></script>\n</body>\n</html>\n'
     open(f'{S}/{name}.html', 'w', encoding='utf-8').write(html)

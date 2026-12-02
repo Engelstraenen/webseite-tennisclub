@@ -9,49 +9,65 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=12">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/fonts.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/clubhaus.css?v=14">
+<link rel="preload" as="image" href="assets/img/cl-weg-1280.webp" fetchpriority="high">
 </head>
 <body class="sub">
-<header class="top is-solid" id="top">
+<header class="top" id="top">
   <a class="brand" href="index.html" aria-label="TC Kreidelinie – Start"><img src="assets/logo.svg" alt="" width="36" height="36"><span>TC Kreidelinie</span></a>
   <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span></button>
   <nav class="nav" id="nav" aria-label="Hauptmenü">
     <a href="platzbuchung.html">Platz buchen</a><a href="training.html">Training</a><a href="partner.html">Partnerbörse</a><a href="jugend.html">Jugend &amp; Familie</a><a href="mitgliedschaft.html">Mitglied werden</a><a href="spielplan.html">Spielplan</a><a href="clubhaus.html">Clubhaus</a><a href="index.html#bewertungen">Bewertungen</a><a class="btn" href="app/">Club-App</a>
   </nav>
 </header>
-<main>
-<section class="sub-hero">
-  <a class="back" href="index.html#clubhaus">← Zurück zur Terrasse</a>
-  <span class="eyebrow">Gegenüber · Clubhaus</span>
-  <h1 style="font-size:clamp(40px,6vw,86px);margin-top:14px;max-width:16ch">Frisch gekocht, <em>mit Blick aufs Spiel.</em></h1>
-  <p class="lead" style="margin-top:18px">Offen für alle – mit oder ohne Schläger. Unsere Küche kocht frisch, die Terrasse hat 8 Tische und den besten Blick auf Platz 1.</p>
+<main><!-- Clubhaus als Geschichte (Storyboard „Vom Platz an den Tisch“):
+     Film 1 Weg vom Platz zur Terrasse → Kreis öffnet Film 2 Küche → Teller füllt das Bild → Match-Bowl
+     → Terrasse von oben (Tisch wählen) → Ihr Tisch ist reserviert → Vorbestellen → Gemeinsame Momente → Events -->
+<section class="cs-stage" id="csStage" aria-label="Vom Platz an den Tisch, als Film">
+  <div class="cs-pin">
+    <div class="cs-film" id="c1">
+      <video muted playsinline preload="auto" data-d="assets/video/weg.mp4?v=3" data-m="assets/video/weg-m.mp4?v=3" aria-hidden="true"></video>
+      <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/cl-weg-m.webp"><img src="assets/img/cl-weg-2048.webp" srcset="assets/img/cl-weg-1280.webp 1280w, assets/img/cl-weg-2048.webp 2048w" sizes="100vw" alt="Spieler mit Handtuch über der Schulter geht vom Platz zur Terrasse" fetchpriority="high" width="2048" height="1152"></picture>
+    </div>
+    <div class="cs-film" id="c2" style="clip-path:circle(0% at 62% 42%)">
+      <video muted playsinline preload="none" data-d="assets/video/kochen.mp4?v=3" data-m="assets/video/kochen-m.mp4?v=3" aria-hidden="true"></video>
+      <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/cl-kochen-m.webp"><img src="assets/img/cl-kochen-2048.webp" srcset="assets/img/cl-kochen-1280.webp 1280w, assets/img/cl-kochen-2048.webp 2048w" sizes="100vw" alt="Salat wird in der Clubhaus-Küche angerichtet" loading="lazy" width="2048" height="1152"></picture>
+    </div>
+    <a class="cs-back" href="index.html#bewertungen">← Zur Startseite</a>
+    <div class="cs-beat" data-a="0" data-b="0.3"><span class="cs-kick">Clubhaus &amp; Bistro</span><h1>Vom Platz<br>an den Tisch.</h1><p>Tennis, Essen und gute Gesellschaft gehören hier zusammen. Offen für alle, auch ohne Schläger.</p><div class="cs-btns"><a class="btn btn--solid" href="#plan">Tisch reservieren <span class="arr">→</span></a><span class="open-now" id="openNow">Heute geöffnet</span></div></div>
+    <div class="cs-beat cs-beat--r" data-a="0.34" data-b="0.62"><span class="cs-kick">Küche</span><h2>Frisch aus<br>unserer Küche.</h2><p>Regionale Zutaten, saisonale Karte, jeden Tag frisch angerichtet.</p></div>
+    <div class="cs-beat" data-a="0.66" data-b="0.9"><span class="cs-kick">Küche bis 21 Uhr</span><h2>Angerichtet,<br>wenn du kommst.</h2></div>
+    <div class="cs-prog"><i id="csProg"></i></div>
+  </div>
 </section>
 
-<section class="sec" id="clubhaus" data-anchor>
+<section class="cs-dish" id="empfehlung">
+  <div class="cs-dish__img"><img src="assets/img/bowl-1280.webp" srcset="assets/img/bowl-800.webp 800w, assets/img/bowl-1280.webp 1280w" sizes="(max-width:900px) 100vw, 62vw" alt="Match-Bowl mit Hähnchen, Avocado und Gurke, dazu Eistee" loading="lazy" width="2048" height="1136"></div>
+  <div class="cs-dish__card reveal">
+    <span class="eyebrow">Unsere Empfehlung</span>
+    <h2>Match-Bowl</h2>
+    <p>Gegrilltes Hähnchen, Avocado, Gurke, Kerne, Zitronen-Dressing. Dazu hausgemachter Eistee.</p>
+    <p class="small">Allergene: K, M (Beispiel)</p>
+    <div class="cs-price">13,90 €</div>
+    <button class="btn btn--solid" type="button" data-add="Match-Bowl">Vorbestellen + <span class="cs-count" id="bowlCount" hidden></span></button>
+  </div>
+</section>
+
+<section class="sec cs-plan" id="plan" data-anchor>
   <div class="wrap">
     <div class="sec__head reveal">
-      <span class="chap-no">Gegenüber</span>
-      <h2>Nach dem Match <em>auf die Terrasse.</em></h2>
-      <p class="lead">Das Bistro ist offen für alle – auch ohne Schläger. Such dir deinen Tisch aus wie einen Platz: von oben, mit Blick aufs Spiel.</p>
+      <span class="eyebrow">Unsere Terrasse</span>
+      <h2>Such dir deinen Tisch aus.</h2>
+      <p class="lead">Die Terrasse von oben, so wie sie ist. Grün ist frei, grau ist schon reserviert. Tische 1–4 stehen direkt am Platz.</p>
+      <div class="cs-legend"><span><i class="f"></i>Frei</span><span><i class="b"></i>Belegt</span><span><i class="s"></i>Deine Wahl</span></div>
     </div>
-    <div class="club-hero reveal">
-      <img src="assets/img/kueche-2048.webp" srcset="assets/img/kueche-1280.webp 1280w, assets/img/kueche-2048.webp 2048w" sizes="92vw" alt="Koch richtet in der hellen Clubhaus-Küche einen Salat an" loading="lazy" width="2048" height="1136">
-      <div class="club-hero__card"><span class="open-now" id="openNow">Heute geöffnet</span><p class="small" style="margin:6px 0 0">Mo–Fr 15–22 Uhr · Sa/So 9–22 Uhr<br>Küche bis 21 Uhr</p></div>
-    </div>
-
     <div class="terrace">
-      <div class="terrace__plan reveal">
-        <div class="terrace__head"><b>Terrasse von oben</b><span class="small">Grün = frei · antippen zum Wählen</span></div>
-        <svg viewBox="0 0 520 360" id="terraceSvg" role="group" aria-label="Terrassenplan mit Tischen">
-          <rect x="10" y="10" width="500" height="250" rx="6" class="t-deck"/>
-          <path d="M10 270H510" class="t-rail"/>
-          <rect x="60" y="285" width="400" height="70" class="t-court"/>
-          <path d="M60 320H460M260 285V355" class="t-courtline"/>
-          <text x="260" y="350" text-anchor="middle" class="t-label t-label--light">Platz 1 · Blick vom Geländer</text>
-          <rect x="20" y="20" width="150" height="46" rx="6" class="t-bar"/><text x="95" y="48" text-anchor="middle" class="t-label">Tresen · Schläger</text>
+      <div class="terrace__plan reveal cs-photo-plan">
+        <svg viewBox="0 0 1600 900" id="terraceSvg" role="group" aria-label="Terrasse von oben mit Tischen zum Antippen">
+          <image href="assets/img/cl-plan-2048.webp" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
         </svg>
-        <p class="small" style="margin-top:8px">Tische 1–4 stehen am Geländer mit Blick auf Platz 1, Tisch 2 und 3 auch nah am Kinderplatz.</p>
       </div>
       <form class="terrace__card reveal" id="tableForm" novalidate>
         <span class="eyebrow">Tisch nach dem Match</span>
@@ -66,15 +82,32 @@
         <p class="demo-note">Demo: es wird nichts gesendet.</p>
       </form>
     </div>
+  </div>
+</section>
 
-    <div class="sec__head reveal" style="margin:clamp(48px,6vw,90px) 0 0">
+<section class="cs-res" id="reserviert">
+  <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/cl-tisch-m.webp"><img src="assets/img/cl-tisch-2048.webp" srcset="assets/img/cl-tisch-1280.webp 1280w, assets/img/cl-tisch-2048.webp 2048w" sizes="100vw" alt="Gedeckter runder Tisch für zwei auf der Terrasse im Abendlicht" loading="lazy" width="2048" height="1152"></picture>
+  <div class="cs-res__in reveal">
+    <span class="eyebrow" style="color:#e7efe6">Dein Tisch</span>
+    <h2 id="resTitle">Nach dem Match.<br>Zur besten Zeit.</h2>
+    <p id="resTxt">Tisch im Plan antippen – die Uhrzeit richtet sich nach dem Ende deiner Platzbuchung.</p>
+    <a class="btn btn--white" href="#plan">Tisch wählen <span class="arr">→</span></a>
+  </div>
+  <div class="cs-chip" id="resChip" aria-hidden="true"><small>Nach dem Match</small><b id="resTime">19:00</b></div>
+</section>
+
+<section class="sec" id="vorbestellen">
+  <div class="wrap">
+    <div class="sec__head reveal">
       <span class="eyebrow">Vorbestellen</span>
-      <h3 style="font-size:clamp(28px,3vw,40px)">Steht kalt, wenn ihr kommt.</h3>
+      <h2>Steht bereit, wenn du kommst.</h2>
+      <p class="lead">Gerichte und Getränke gleich mit dem Tisch bestellen. Die Küche legt los, wenn dein Match zu Ende geht.</p>
     </div>
     <div class="menu" id="menu">
-      <article class="dish reveal" data-dish="Flammkuchen" data-price="11.5"><div class="dish__img"><img src="assets/img/flammkuchen-800.webp" srcset="assets/img/flammkuchen-800.webp 800w, assets/img/flammkuchen-1280.webp 1280w" sizes="(max-width:640px) 200vw, 30vw" alt="Flammkuchen mit Crème fraîche, Zwiebeln und Speck, dazu Apfelschorle" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Flammkuchen</strong><span>11,50 €</span></div><p class="small">Crème fraîche, Zwiebeln, Speck. Dazu Apfelschorle.</p><div class="qty"><button type="button" aria-label="Flammkuchen weniger">−</button><output>0</output><button type="button" aria-label="Flammkuchen mehr">+</button></div></div></article>
-      <article class="dish reveal" data-dish="Match-Bowl" data-price="13.9"><div class="dish__img"><img src="assets/img/bowl-800.webp" srcset="assets/img/bowl-800.webp 800w, assets/img/bowl-1280.webp 1280w" sizes="(max-width:640px) 200vw, 30vw" alt="Sommersalat mit Hähnchen und Avocado, dazu Eistee" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Match-Bowl</strong><span>13,90 €</span></div><p class="small">Hähnchen, Avocado, Gurke, Kerne. Hausgemachter Eistee.</p><div class="qty"><button type="button" aria-label="Match-Bowl weniger">−</button><output>0</output><button type="button" aria-label="Match-Bowl mehr">+</button></div></div></article>
-      <article class="dish reveal" data-dish="Clubschnitzel" data-price="16.5"><div class="dish__img"><img src="assets/img/schnitzel-800.webp" srcset="assets/img/schnitzel-800.webp 800w, assets/img/schnitzel-1280.webp 1280w" sizes="(max-width:640px) 200vw, 30vw" alt="Schnitzel mit Zitrone und Kartoffelsalat, dazu Weizenbier" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Clubschnitzel</strong><span>16,50 €</span></div><p class="small">Paniert, mit Zitrone und Kartoffelsalat nach Hausrezept.</p><div class="qty"><button type="button" aria-label="Clubschnitzel weniger">−</button><output>0</output><button type="button" aria-label="Clubschnitzel mehr">+</button></div></div></article>
+      <article class="dish reveal" data-dish="Flammkuchen" data-price="11.5"><div class="dish__img"><img src="assets/img/flammkuchen-800.webp" srcset="assets/img/flammkuchen-800.webp 800w, assets/img/flammkuchen-1280.webp 1280w" sizes="(max-width:640px) 100vw, 30vw" alt="Flammkuchen mit Crème fraîche, Zwiebeln und Speck, dazu Apfelschorle" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Flammkuchen</strong><span>11,50 €</span></div><p class="small">Crème fraîche, Zwiebeln, Speck. Allergene: A, G</p><div class="qty"><button type="button" aria-label="Flammkuchen weniger">−</button><output>0</output><button type="button" aria-label="Flammkuchen mehr">+</button></div></div></article>
+      <article class="dish reveal" data-dish="Zitronen-Tagliatelle" data-price="14.5"><div class="dish__img"><img src="assets/img/pasta-800.webp" srcset="assets/img/pasta-800.webp 800w, assets/img/pasta-1280.webp 1280w" sizes="(max-width:640px) 100vw, 30vw" alt="Zitronen-Tagliatelle mit Parmesan und Basilikum, dazu Eistee" loading="lazy" width="1280" height="720"></div><div class="dish__b"><div class="row"><strong>Zitronen-Tagliatelle</strong><span>14,50 €</span></div><p class="small">Hausgemacht, Parmesan, Basilikum, vegetarisch. Allergene: A, C, G</p><div class="qty"><button type="button" aria-label="Zitronen-Tagliatelle weniger">−</button><output>0</output><button type="button" aria-label="Zitronen-Tagliatelle mehr">+</button></div></div></article>
+      <article class="dish reveal" data-dish="Clubschnitzel" data-price="16.5"><div class="dish__img"><img src="assets/img/schnitzel-800.webp" srcset="assets/img/schnitzel-800.webp 800w, assets/img/schnitzel-1280.webp 1280w" sizes="(max-width:640px) 100vw, 30vw" alt="Schnitzel mit Zitrone und Kartoffelsalat, dazu Weizenbier" loading="lazy" width="1280" height="710"></div><div class="dish__b"><div class="row"><strong>Clubschnitzel</strong><span>16,50 €</span></div><p class="small">Paniert, mit Zitrone und Kartoffelsalat. Allergene: A, C, G, M</p><div class="qty"><button type="button" aria-label="Clubschnitzel weniger">−</button><output>0</output><button type="button" aria-label="Clubschnitzel mehr">+</button></div></div></article>
+      <article class="dish cs-hidden-dish" data-dish="Match-Bowl" data-price="13.9" hidden><div class="dish__b"><div class="qty"><button type="button" aria-label="Match-Bowl weniger">−</button><output>0</output><button type="button" aria-label="Match-Bowl mehr">+</button></div></div></article>
     </div>
     <div class="drinks reveal" id="drinks" role="group" aria-label="Getränke vorbestellen">
       <button type="button" data-drink="Apfelschorle" data-price="3.9">Apfelschorle 0,4 · 3,90 €</button>
@@ -82,21 +115,31 @@
       <button type="button" data-drink="Alkoholfreies Weizen" data-price="4.5">Alkoholfreies Weizen · 4,50 €</button>
       <button type="button" data-drink="Cappuccino" data-price="3.2">Cappuccino · 3,20 €</button>
     </div>
+    <div class="cs-sendbar reveal"><span id="sumTxt" class="small">Noch nichts gewählt</span><a class="btn btn--solid" href="#plan">Mit Tisch absenden <span class="arr">→</span></a></div>
+  </div>
+</section>
 
-    <div class="after">
-      <div class="photo reveal"><img src="assets/img/bistro-1280.webp" srcset="assets/img/bistro-1280.webp 1280w, assets/img/bistro-2048.webp 2048w" sizes="(max-width:1000px) 200vw, 46vw" alt="Heller Bistro-Tresen im Clubhaus mit Kuchenvitrine" loading="lazy" width="2048" height="1136"></div>
-      <div class="reveal">
-        <span class="eyebrow">Im Clubhaus</span>
-        <h3 style="margin:10px 0">Termine mit Tisch.</h3>
-        <div class="evs">
-          <article class="ev"><img src="assets/img/saisonstart-1280.webp" alt="Saisoneröffnung mit Schnuppertennis für Familien" loading="lazy" width="1280" height="710"><div><span class="ev__d">12. April</span><b>Saisoneröffnung</b><span class="small">Schnuppertennis für alle, Grill ab 15 Uhr</span></div></article>
-          <article class="ev"><img src="assets/img/brunch-1280.webp" alt="Sonntagsbrunch auf der Terrasse" loading="lazy" width="1280" height="710"><div><span class="ev__d">Jeden Sonntag</span><b>Brunch am Platz</b><span class="small">10–13 Uhr, Tische 1–4 zuerst weg</span></div></article>
-          <article class="ev"><img src="assets/img/grillabend-1280.webp" alt="Grillabend nach dem Medenspiel auf der Wiese" loading="lazy" width="1280" height="710"><div><span class="ev__d">Heimspieltage</span><b>Grillabend nach dem Medenspiel</b><span class="small">Gäste und Gegner willkommen</span></div></article>
-        </div>
-      </div>
+<section class="cs-moments" id="abend">
+  <picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/cl-abend-m.webp"><img src="assets/img/cl-abend-2048.webp" srcset="assets/img/cl-abend-1280.webp 1280w, assets/img/cl-abend-2048.webp 2048w" sizes="100vw" alt="Vier Freunde in Tenniskleidung stoßen bei Sonnenuntergang auf der Terrasse an" loading="lazy" width="2048" height="1152"></picture>
+  <div class="cs-moments__in reveal">
+    <span class="eyebrow" style="color:#e7efe6">Mehr als Tennis</span>
+    <h2>Gemeinsame Momente.</h2>
+    <p>Auf der Terrasse, bis in den Abend. Mo–Fr 15–22 Uhr, Sa/So 9–22 Uhr.</p>
+    <a class="btn btn--white" href="#plan">Jetzt reservieren <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap">
+    <div class="sec__head reveal"><span class="eyebrow">Unsere Events</span><h2>Termine mit Tisch.</h2></div>
+    <div class="cs-events">
+      <article class="reveal"><img src="assets/img/saisonstart-1280.webp" alt="Saisoneröffnung mit Schnuppertennis für Familien" loading="lazy" width="1280" height="710"><div><span class="ev__d">12. April</span><b>Saisoneröffnung</b><span class="small">Schnuppertennis für alle, Grill ab 15 Uhr</span></div></article>
+      <article class="reveal"><img src="assets/img/brunch-1280.webp" alt="Sonntagsbrunch auf der Terrasse" loading="lazy" width="1280" height="710"><div><span class="ev__d">Jeden Sonntag</span><b>Brunch am Platz</b><span class="small">10–13 Uhr, Tische 1–4 zuerst weg</span></div></article>
+      <article class="reveal"><img src="assets/img/grillabend-1280.webp" alt="Grillabend nach dem Medenspiel auf der Wiese" loading="lazy" width="1280" height="710"><div><span class="ev__d">Heimspieltage</span><b>Grillabend nach dem Medenspiel</b><span class="small">Gäste und Gegner willkommen</span></div></article>
     </div>
   </div>
 </section>
+
 <section class="sec"><div class="wrap">
   <div class="split">
     <div class="reveal"><h2 style="font-size:clamp(30px,3.4vw,48px)">Karte</h2>
@@ -113,7 +156,7 @@
       <div class="events"><div class="event"><span class="d">Mo–Fr</span><span><b>15–22 Uhr</b><br><span class="small">Küche bis 21 Uhr</span></span></div><div class="event"><span class="d">Sa/So</span><span><b>9–22 Uhr</b><br><span class="small">Sonntags Brunch 10–13 Uhr</span></span></div></div>
       <h2 style="font-size:clamp(30px,3.4vw,48px);margin-top:36px">Feiern im Clubhaus</h2>
       <p class="lead">Geburtstage, Firmenturniere, Saisonabschluss: bis 60 Gäste innen, 40 auf der Terrasse – auf Wunsch mit Schnuppertennis für alle.</p>
-      <a class="btn btn--solid" href="index.html#clubhaus">Tisch im Plan wählen <span class="arr">→</span></a>
+      <a class="btn btn--solid" href="#plan">Tisch im Plan wählen <span class="arr">→</span></a>
     </div>
   </div>
   <p class="demo-note">Fiktives Bistro: Karte, Preise und Allergene sind Beispiele.</p>
@@ -177,6 +220,7 @@
   <div class="row"><button class="btn btn--solid" data-consent="ok">Verstanden</button><a class="btn" href="datenschutz.html">Mehr erfahren</a></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/main.js?v=12" defer></script>
+<script src="assets/clubhaus.js?v=14" defer></script>
+<script src="assets/main.js?v=14" defer></script>
 </body>
 </html>

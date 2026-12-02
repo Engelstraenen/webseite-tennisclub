@@ -274,7 +274,7 @@
   const tSvg = $('#terraceSvg');
   if (tSvg) {
     const NS = 'http://www.w3.org/2000/svg';
-    const tables = [[1, 90, 225], [2, 190, 225], [3, 300, 225], [4, 410, 225], [5, 250, 120], [6, 350, 120], [7, 450, 120], [8, 450, 50]];
+    const tables = window.TK_TABLES || [[1, 90, 225], [2, 190, 225], [3, 300, 225], [4, 410, 225], [5, 250, 120], [6, 350, 120], [7, 450, 120], [8, 450, 50]], TR = window.TK_TR || 40;
     const order = {};
     const tf = $('#tableForm'), tTime = $('#tTime');
     let sel = null;
@@ -283,7 +283,7 @@
     const busyT = (n) => ((n * 7 + parseInt(tTime.value, 10)) % 5) === 0;
     tables.forEach(([n, x, y]) => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tbl'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.dataset.n = n;
-      g.innerHTML = `<circle cx="${x}" cy="${y}" r="40"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text>`;
+      g.innerHTML = `<circle cx="${x}" cy="${y}" r="${TR}"/><text x="${x}" y="${y + TR * .14}" text-anchor="middle" style="font-size:${Math.round(TR * .5)}px">${n}</text>`;
       const pick = () => { if (g.classList.contains('busy')) { toast(`Tisch ${n} ist um ${tTime.value} schon reserviert`); return; } sel = n; renderT(); };
       g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       tSvg.appendChild(g);
@@ -291,6 +291,7 @@
     const renderT = () => {
       $$('.tbl', tSvg).forEach(g => { const n = +g.dataset.n, b = busyT(n) && n !== sel; g.classList.toggle('busy', b); g.classList.toggle('sel', n === sel); g.setAttribute('aria-label', `Tisch ${n}${n <= 4 ? ', Blick auf Platz 1' : ''}, ${b ? 'reserviert' : 'frei'}`); g.setAttribute('aria-pressed', n === sel); });
       $('#tTitle').textContent = sel ? `Tisch ${sel}${sel <= 4 ? ' · Blick auf Platz 1' : ''}` : 'Tisch wählen';
+      document.dispatchEvent(new CustomEvent('tk:table', { detail: { sel, time: tTime.value, pers: $('#tPers').value } }));
       const items = Object.entries(order).filter(([, v]) => v.n > 0);
       const sum = items.reduce((a, [, v]) => a + v.n * v.p, 0);
       $('#tOrder').innerHTML = items.length ? items.map(([k, v]) => `<span>${v.n} × ${k}</span>`).join('') + `<b>${sum.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €</b>` : '<span class="small">Vorbestellung: noch nichts – unten Gerichte und Getränke antippen.</span>';
