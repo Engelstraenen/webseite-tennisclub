@@ -4,7 +4,7 @@
   --or:#2e5a44; --or-rgb:46,90,68; --on-or:#f8f5ee; --or-soft:#dfe7df;
   --court:#4f8a5b; --court-dark:#3c6f48; --line:#ffffff; --ball:#dfe36a; --ball-seam:#f7f8e6;
   --r-lg:28px; --r-md:18px; --r-sm:12px;
-  --f-display:'Fraunces',Georgia,'Times New Roman',serif; --f-ui:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Unbounded',system-ui,sans-serif; --f-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(20px,5vw,72px);
 }
@@ -623,3 +623,10 @@ main{position:relative}
 .check input:checked{background-color:var(--or);border-color:var(--or);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23f8f5ee' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .check input:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .check a{display:inline-block;padding:10px 0}
+h1,h2,h3{font-weight:600!important;letter-spacing:-.035em!important}
+/* Unbounded ist breiter: Titel auf dem Handy kleiner, Preise breiter */
+@media (max-width:767px){
+  h1{font-size:clamp(30px,8.4vw,44px)!important;overflow-wrap:break-word}
+  h2{font-size:clamp(24px,6.6vw,34px)!important;overflow-wrap:break-word}
+}
+.event .d{min-width:112px;font-size:24px}
