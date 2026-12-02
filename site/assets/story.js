@@ -8,7 +8,11 @@
   const io = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const mob = () => innerWidth < 760;
   const S = { f1: [0, .22], bA: [.22, .28], book: [.28, .46], bB: [.46, .52], f2: [.51, .69], bC: [.69, .73], rent: [.73, .87], bD: [.87, .92], f3: [.91, 1] };
-  const stage = $('#stage'); stage.style.height = (mob() ? 1000 : 1150) + 'svh';
+  const H0 = mob() ? 1000 : 1150, BOOK = 55, Hn = H0 - (0.17 * H0 - BOOK);
+  const stage = $('#stage'); stage.style.height = Hn + 'svh';
+  /* Platzplan bekommt nur eine kurze Scrollstrecke: Rohwert q → interner Fortschritt p */
+  const qa = .28 * H0 / Hn, qb = (.28 * H0 + BOOK) / Hn;
+  const warp = (q) => q < qa ? q * .28 / qa : q < qb ? .28 + (q - qa) / (qb - qa) * .17 : .45 + (q - qb) / (1 - qb) * .55;
 
   /* Menü + Kopfzeilenfarbe */
   const burger = $('.st-burger'), nav = $('#nav');
@@ -44,8 +48,8 @@
   const f1 = films[0], f2 = films[1], f3 = films[2];
   const arc = $('#arc'), L = arc.getTotalLength(); arc.style.strokeDasharray = L;
   const beats = $$('.beat'), top = $('#top');
-  let p = 0;
-  const onScroll = () => { const r = stage.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); };
+  let p = 0, runT = 0;
+  const onScroll = () => { const r = stage.getBoundingClientRect(); p = warp(clamp(-r.top / (r.height - innerHeight))); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   function frame() {
@@ -62,8 +66,13 @@
     $('#mBook').style.visibility = a > 0 && p < .56 ? 'visible' : 'hidden';
     f1.el.style.visibility = p < .29 ? 'visible' : 'hidden';
     /* Buchung: Uhr läuft mit dem Scroll durch den Tag */
-    if (p > .26 && p < .47) paint(7 + Math.round(seg(p, .29, .43) * 14));
-    $('#card').classList.toggle('is-on', p > .36 && p < .47);
+    /* Kurzer Lauf durch den Tag (einmal, zeitgesteuert): belegte Plätze werden grau, danach Buchungskarte */
+    const inBook = p > .27 && p < .47, now = performance.now();
+    if (inBook && !runT) runT = now;
+    if (p < .22 || p > .52) runT = 0;
+    const rt = runT ? clamp((now - runT) / 1800) : 0;
+    paint(7 + Math.round(io(rt) * 11));
+    $('#card').classList.toggle('is-on', inBook && rt >= 1);
     /* Brücke B: Schläger schwingt herein und trifft den Ball, der Ball öffnet Film 2 */
     const sw = seg(p, .455, .49), rk = $('#rkt'), gb = $('#gb');
     rk.style.opacity = p > .455 && p < .505 ? 1 : 0;

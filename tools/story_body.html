@@ -33,7 +33,7 @@
     <!-- Motion: Platzbuchung (entsteht aus dem Aufprallpunkt) -->
     <div class="layer m-book" id="mBook">
       <div class="clock" id="clk"><small>Heute · freie Plätze</small><span id="clkT">07:00</span></div>
-      <div class="plan"><svg viewBox="0 0 900 520" id="plan" role="img" aria-label="Sechs Plätze von oben mit Belegung"></svg></div>
+      <a class="plan" href="platzbuchung.html#buchen" aria-label="Zur Platzbuchung"><svg viewBox="0 0 900 520" id="plan" role="img" aria-label="Sechs Plätze von oben mit Belegung"></svg></a>
       <div class="card" id="card" aria-label="Platz buchen">
         <h3>Freie Plätze. Live.</h3>
         <p class="small">Auch als Gast · 20 € pro Stunde (Beispiel)</p>
@@ -41,7 +41,7 @@
         <div class="chips" id="cHours"></div>
         <div class="sum"><span class="small" id="cSum">Stunde wählen</span><a class="btn btn--solid" href="platzbuchung.html">Buchen</a></div>
       </div>
-      <div class="beat left dark btop" style="color:#f8f5ee" data-a="0.29" data-b="0.355"><span class="kicker">Grundlinie</span><h2>Jeder Platz.<br>Jede Stunde.</h2><p>Scroll durch den Tag – grün ist frei.</p></div>
+      <div class="beat left dark btop" style="color:#f8f5ee" data-a="0.28" data-b="0.46"><span class="kicker">Live-Belegung</span><h2>Jeder Platz.<br>Jede Stunde.</h2><p>Grün ist frei, grau ist belegt.</p></div>
     </div>
 
     <!-- Brücke B: gezeichneter Schläger trifft den Ball -->
@@ -61,10 +61,10 @@
       <div class="grid"></div>
       <div class="head"><span class="kicker" style="color:var(--or)">Am Bistro-Tresen</span><h2>Kein Schläger? <em>Nimm einen von uns.</em></h2><p>Mit dem Platz mitbuchen, bei Ankunft liegt alles bereit.</p></div>
       <div class="track" id="trackR">
-        <article class="it"><img src="assets/img/rk-allround-800.webp" alt="Leihschläger für Erwachsene" loading="lazy"><div><b>Allround</b><span>Einsteiger, 280 g</span><span class="p">3 €</span></div></article>
-        <article class="it"><img src="assets/img/rk-junior-800.webp" alt="Junior-Schläger mit Softbällen" loading="lazy"><div><b>Junior 25"</b><span>Kinder 8–10</span><span class="p">2 €</span></div></article>
-        <article class="it"><img src="assets/img/rk-maschine-800.webp" alt="Ballmaschine" loading="lazy"><div><b>Ballmaschine</b><span>Steht auf deinem Platz</span><span class="p">8 € / Std.</span></div></article>
-        <article class="it"><img src="assets/img/rk-baelle-800.webp" alt="Dose Tennisbälle" loading="lazy"><div><b>Dose Bälle</b><span>4 neue Bälle</span><span class="p">5 €</span></div></article>
+        <a class="it" href="platzbuchung.html#rent"><img src="assets/img/rk-allround-800.webp" alt="Leihschläger für Erwachsene" loading="lazy"><div><b>Allround</b><span>Einsteiger, 280 g</span><span class="p">3 €</span><span class="add">Mitbuchen +</span></div></a>
+        <a class="it" href="platzbuchung.html#rent"><img src="assets/img/rk-junior-800.webp" alt="Junior-Schläger mit Softbällen" loading="lazy"><div><b>Junior 25"</b><span>Kinder 8–10</span><span class="p">2 €</span><span class="add">Mitbuchen +</span></div></a>
+        <a class="it" href="platzbuchung.html#rent"><img src="assets/img/rk-maschine-800.webp" alt="Ballmaschine" loading="lazy"><div><b>Ballmaschine</b><span>Steht auf deinem Platz</span><span class="p">8 € / Std.</span><span class="add">Mitbuchen +</span></div></a>
+        <a class="it" href="platzbuchung.html#rent"><img src="assets/img/rk-baelle-800.webp" alt="Dose Tennisbälle" loading="lazy"><div><b>Dose Bälle</b><span>4 neue Bälle</span><span class="p">5 €</span><span class="add">Mitbuchen +</span></div></a>
         <article class="it it--num"><b>12</b><span>Stunden im Jahr – ab da lohnt sich die Mitgliedschaft (240 € statt 20 € je Gaststunde, Beispiel).</span><a class="btn btn--white" href="mitgliedschaft.html" style="margin-top:10px">Rechnen</a></article>
       </div>
       <div class="rollball" id="roll" aria-hidden="true"></div>
@@ -81,7 +81,7 @@
   </div>
 </section>
 
-<section class="after" id="nach">
+<section class="st-after" id="nach">
   <div class="wrap">
     <h2>Alles, was der Club bietet.</h2>
     <div class="links">
@@ -97,7 +97,7 @@
   </div>
 </section>
 
-<section class="after rev" id="bewertungen">
+<section class="st-after st-rev" id="bewertungen">
   <div class="wrap">
     <span class="kicker" style="color:var(--or)">Bewertungen</span>
     <h2>Was Gäste sagen würden.</h2>
