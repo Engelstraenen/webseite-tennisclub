@@ -19,7 +19,7 @@ def head(title, desc):
 <meta name="theme-color" content="#2e5a44">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css{V}">
 <link rel="stylesheet" href="assets/style.css{V}">
 </head>
