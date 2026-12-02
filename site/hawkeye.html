@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TC Kreidelinie – Prototyp „Hawk-Eye“ · Demo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2e5a44">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=8">
+<link rel="stylesheet" href="assets/hawkeye.css?v=8">
+</head>
+<body>
+<header class="hx-top">
+  <a class="hx-brand" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34"><span>TC Kreidelinie</span></a>
+  <span class="hx-badge">Prototyp · fiktiver Verein</span>
+  <a class="hx-cta" href="platzbuchung.html">Platz buchen</a>
+</header>
+
+<!-- Eine durchgehende Bühne: 3D-Ball → Portal → Aufschlag mit Tracking → Platz von oben + halbes Paneel -->
+<section class="hx-stage" id="stage" aria-label="Scrollytelling: vom Ball zum freien Platz">
+  <div class="hx-pin">
+    <!-- Ebene 1: Video / Film (wird per Scroll gespult, bis der Film da ist: Standbild mit Kamerafahrt) -->
+    <div class="hx-film" id="film">
+      <video id="filmVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+      <img id="filmStill" src="assets/img/aufschlag-v1-2048.webp" alt="Aufschlag auf dem grünen Allwetterplatz im Morgenlicht" onerror="this.onerror=null;this.src='assets/img/aufsprung-2048.webp'">
+    </div>
+
+    <!-- Ebene 2: Tracking-Grafik wie im TV -->
+    <svg class="hx-track" id="track" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="trailG" x1="0" x2="1"><stop offset="0" stop-color="#dfe36a" stop-opacity="0"/><stop offset="1" stop-color="#dfe36a"/></linearGradient>
+      </defs>
+      <path id="arc" d="M616 52 C 700 110, 900 300, 962 546" fill="none" stroke="url(#trailG)" stroke-width="7" stroke-linecap="round"/>
+      <path id="arcGhost" d="M616 52 C 700 110, 900 300, 962 546" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 10"/>
+      <circle id="dot" r="11" fill="#dfe36a" stroke="#fff" stroke-width="3"/>
+      <g id="landing" opacity="0"><ellipse cx="962" cy="548" rx="44" ry="12" fill="rgba(223,227,106,.28)" stroke="#dfe36a" stroke-width="3"/></g>
+      <!-- Platz von oben (entsteht aus den Tracking-Linien) -->
+      <g id="court" fill="none" stroke="#fff" stroke-width="4" opacity="0">
+        <rect x="430" y="170" width="740" height="560"/>
+        <path d="M430 240H1170M430 660H1170M612 240V660M988 240V660M612 450H988"/>
+        <path d="M800 150V750" stroke-dasharray="6 8" stroke-width="3"/>
+      </g>
+    </svg>
+
+    <!-- Ebene 3: Daten-Etiketten -->
+    <div class="hx-tags" id="tags" aria-hidden="true">
+      <div class="hx-tag" id="tagSpeed"><small>Tempo</small><b><span id="speed">0</span> km/h</b></div>
+      <div class="hx-tag" id="tagSpin"><small>Spin</small><b><span id="spin">0</span> U/min</b></div>
+      <div class="hx-in" id="tagIn">IN</div>
+    </div>
+
+    <!-- Ebene 4: Texte der Szene -->
+    <div class="hx-lines" aria-live="polite">
+      <p class="hx-line" data-from=".27" data-to=".40">Der erste Aufschlag des Tages.</p>
+      <p class="hx-line" data-from=".40" data-to=".545">Allwetterbelag: derselbe Absprung im März wie im Oktober.</p>
+      <p class="hx-line hx-line--big" data-from=".545" data-to=".64">Linie ist drin.</p>
+    </div>
+
+    <!-- Ebene 5: halbes Paneel mit Buchung (fährt über die Szene) -->
+    <aside class="hx-panel" id="panel" aria-label="Freie Plätze heute">
+      <span class="hx-eye">Platzbuchung · auch für Gäste</span>
+      <h2>Freie Plätze. <em>Live.</em></h2>
+      <div class="hx-days" id="hxDays"></div>
+      <div class="hx-hours" id="hxHours"></div>
+      <p class="hx-sum" id="hxSum">Stunde wählen</p>
+      <a class="hx-btn" href="platzbuchung.html">Zur Buchung <span>→</span></a>
+    </aside>
+
+    <!-- Ebene 6: Einstieg mit 3D-Ball (wird zum Portal) -->
+    <div class="hx-intro" id="intro">
+      <canvas id="ball3d" aria-hidden="true"></canvas>
+      <div class="hx-intro__txt">
+        <span class="hx-eye">Tennisclub · 6 Allwetterplätze · Clubhaus</span>
+        <h1>Tennis, wie es sich <em>anfühlen soll.</em></h1>
+        <p>Spielen ohne Mitgliedschaft, Training für jedes Niveau, danach die Terrasse.</p>
+        <span class="hx-scroll">Scrollen</span>
+      </div>
+    </div>
+    <div class="hx-progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="hx-after">
+  <p>Prototyp der neuen Startseite – die weiteren Kapitel (Training, Verleih, Jugend, Clubhaus-Scrollytelling) folgen im gleichen Prinzip.</p>
+  <a class="hx-btn hx-btn--dark" href="index.html">Zur aktuellen Seite</a>
+</section>
+
+<script type="module" src="assets/hawkeye.js?v=8"></script>
+</body>
+</html>

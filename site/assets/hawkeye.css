@@ -1,0 +1,81 @@
+/* Prototyp „Hawk-Eye“ – TC Kreidelinie (fiktiv). Eine Schrift für Titel (Fraunces), eine für UI (Manrope), immer gleich gesetzt. */
+:root{--bg:#f1ece2;--paper:#f8f5ee;--ink:#24262a;--muted:#5b5f58;--or:#2e5a44;--or-rgb:46,90,68;--on-or:#f8f5ee;--ball:#dfe36a;--hair:rgba(36,38,42,.14);
+  --f-d:'Fraunces',Georgia,serif;--f-u:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-u);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.hx-top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px clamp(16px,4vw,48px);pointer-events:none}
+.hx-top>*{pointer-events:auto}
+.hx-brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--f-d);font-size:21px}
+.hx-badge{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(248,245,238,.9);border:1px solid var(--hair);border-radius:999px;padding:6px 12px}
+.hx-cta{background:var(--or);color:var(--on-or);text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
+
+/* Bühne */
+.hx-stage{position:relative;height:720svh}
+.hx-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.hx-film,.hx-film video,.hx-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx-film video{opacity:0}
+.hx-film.has-video video{opacity:1}.hx-film.has-video img{opacity:0}
+.hx-film{clip-path:circle(0% at 50% 50%);will-change:clip-path,filter}
+.hx-film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,22,.25),rgba(20,26,22,0) 30%,rgba(20,26,22,0) 60%,rgba(20,26,22,.55))}
+
+.hx-track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hx-tags{position:absolute;inset:0;pointer-events:none}
+.hx-tag{position:absolute;background:rgba(20,26,22,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease)}
+.hx-tag small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:800}
+.hx-tag b{font-family:var(--f-d);font-weight:400;font-size:clamp(26px,3vw,42px);font-variant-numeric:tabular-nums}
+.hx-tag.is-on{opacity:1;transform:none}
+#tagSpeed{left:62%;top:14%}#tagSpin{left:62%;top:calc(14% + 96px)}
+.hx-in{position:absolute;left:62%;top:63%;font:800 clamp(30px,4vw,56px) var(--f-u);letter-spacing:.12em;color:var(--ball);text-shadow:0 2px 16px rgba(0,0,0,.35);opacity:0;transform:scale(1.6);transition:opacity .25s,transform .45s var(--ease)}
+.hx-in.is-on{opacity:1;transform:scale(1)}
+
+.hx-lines{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(36px,9vh,100px);right:50%;pointer-events:none}
+.hx-line{position:absolute;left:0;bottom:0;margin:0;color:#fff;font-family:var(--f-d);font-weight:400;font-size:clamp(30px,3.6vw,58px);line-height:1.05;letter-spacing:-.015em;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s var(--ease);text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hx-line--big{font-size:clamp(46px,6.4vw,104px);font-style:italic;color:#eef4e9}
+.hx-line.is-on{opacity:1;transform:none}
+
+/* halbes Paneel */
+.hx-panel{position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--or);color:var(--on-or);padding:clamp(90px,12vh,140px) clamp(22px,4vw,64px) 40px;display:flex;flex-direction:column;gap:16px;transform:translateX(-101%);will-change:transform}
+.hx-panel h2{font-family:var(--f-d);font-weight:400;font-size:clamp(40px,4.8vw,80px);line-height:1;letter-spacing:-.02em;margin:0}
+.hx-panel h2 em{color:#cfe3d3}
+.hx-eye{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hx-days,.hx-hours{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.hx-days button,.hx-hours button{flex:0 0 auto;min-width:56px;min-height:48px;border-radius:12px;border:1px solid rgba(248,245,238,.3);background:transparent;color:inherit;font:700 15px var(--f-u);cursor:pointer}
+.hx-hours button{min-width:48px}
+.hx-hours button.busy{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.hx-days button[aria-pressed=true],.hx-hours button[aria-pressed=true]{background:var(--on-or);color:var(--or);border-color:var(--on-or)}
+.hx-sum{font-size:16px;opacity:.9;margin:0}
+.hx-btn{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--on-or);color:var(--or);font-weight:800;text-decoration:none}
+.hx-btn--dark{background:var(--or);color:var(--on-or)}
+
+/* Einstieg mit 3D-Ball */
+.hx-intro{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);will-change:opacity}
+#ball3d{position:absolute;inset:0;width:100%;height:100%}
+.hx-intro__txt{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:clamp(40px,10vh,110px);max-width:760px;opacity:0;animation:hxIn 1s .15s var(--ease) forwards}
+.hx-intro__txt h1{font-family:var(--f-d);font-weight:400;font-size:clamp(44px,6.6vw,108px);line-height:.98;letter-spacing:-.025em;margin:12px 0 14px}
+.hx-intro__txt h1 em{color:var(--or)}
+.hx-intro__txt p{font-size:clamp(17px,1.5vw,21px);color:var(--muted);margin:0 0 22px;max-width:46ch}
+.hx-scroll{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.hx-scroll::after{content:"";display:inline-block;width:1px;height:28px;background:currentColor;margin-left:10px;vertical-align:middle;animation:hxLine 1.6s infinite}
+@keyframes hxIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes hxLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hx-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(36,38,42,.08)}
+.hx-progress i{display:block;height:100%;width:0;background:var(--or)}
+
+.hx-after{padding:90px clamp(18px,5vw,72px);display:grid;gap:20px;justify-items:start;max-width:900px}
+.hx-after p{font-family:var(--f-d);font-size:clamp(24px,2.6vw,36px);line-height:1.2;margin:0}
+
+/* Handy: Paneel kommt von unten über die halbe Höhe */
+@media (max-width:760px){
+  .hx-badge{display:none}
+  .hx-panel{top:auto;width:100%;height:56%;padding:22px 18px 24px;transform:translateY(101%)}
+  .hx-panel h2{font-size:38px}
+  .hx-lines{right:18px;bottom:auto;top:22%}
+  .hx-line{bottom:auto;top:0}
+  #tagSpeed{left:auto;right:14px;top:auto;bottom:24%}#tagSpin{left:auto;right:14px;top:auto;bottom:calc(24% - 84px)}
+  .hx-in{left:auto;right:18%;top:auto;bottom:34%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:760px){#arc,#arcGhost,#dot,#landing{display:none}}
+@media (max-width:760px){.hx-film img,.hx-film video{object-position:36% 50%}}

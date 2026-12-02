@@ -28,7 +28,7 @@
 
   /* ---------- Die Linie + der Ball ---------- */
   const layer = $('#lineLayer'), draw = $('#lineDraw'), track = $('#lineTrack'), ball = $('#ball'), main = $('#opening') || $('#main');
-  let samples = [], total = 0, anchors = [], lastAnchor = -1;
+  let samples = [], total = 0, anchors = [], lastAnchor = -1, endPt = null, landed = false;
   function buildLine() {
     if (!layer) return;
     const W = main.offsetWidth, H = main.scrollHeight;
@@ -44,6 +44,16 @@
       pts.push({ x, y }); anchors.push({ y, x, el: s });
     });
     if (!$('#opening')) pts.push({ x: mob ? 12 : W * 0.5, y: H - 10 });
+    /* Ziel: Ballkorb der Ballmaschine im Regal – dort endet die Ball-Animation */
+    const tgt = $('#ballTarget');
+    endPt = null;
+    if (tgt && tgt.offsetWidth) {
+      const r = tgt.getBoundingClientRect(), m = main.getBoundingClientRect();
+      endPt = { x: r.left - m.left + r.width * 0.47, y: r.top - m.top + r.height * 0.38 };
+      if (endPt.x > W - 10) endPt.x = W - 30;
+      pts.push(endPt);
+      ball.style.setProperty('--bs', Math.round(Math.max(34, Math.min(64, r.width * 0.15))) + 'px');
+    }
     let d = `M${pts[0].x},${pts[0].y}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
@@ -70,10 +80,19 @@
     let bounce = 0, near = -1;
     anchors.forEach((a, i) => { const dy = Math.abs(a.y - s.y); if (dy < 140) { bounce = Math.max(bounce, 1 - dy / 140); near = i; } });
     const lift = Math.sin(bounce * Math.PI) * 26;
-    ball.style.transform = `translate(${s.x}px,${s.y - lift}px) scale(${1 + bounce * 0.15})`;
     const endY = samples[samples.length - 1].y;
-    ball.style.opacity = s.y > 30 && y < endY + 160 ? 1 : 0;
-    layer.style.opacity = y < endY + 400 ? 1 : 0;
+    if (endPt) {
+      /* im Korb angekommen: Ball sinkt zwischen die anderen Bälle, danach ist Schluss */
+      const into = Math.min(1, Math.max(0, (y - endY) / 140));
+      ball.style.transform = `translate(${s.x}px,${s.y - lift + into * 18}px) scale(${(1 + bounce * 0.15) * (1 - into * 0.25)})`;
+      ball.style.opacity = s.y > 30 ? (1 - into).toFixed(2) : 0;
+      if (into > 0.6 && !landed) { landed = true; if (!reduce) { const r = document.createElement('div'); r.className = 'ring'; r.style.left = endPt.x + 'px'; r.style.top = endPt.y + 'px'; main.appendChild(r); setTimeout(() => r.remove(), 1100); } }
+      if (into < 0.2) landed = false;
+    } else {
+      ball.style.transform = `translate(${s.x}px,${s.y - lift}px) scale(${1 + bounce * 0.15})`;
+      ball.style.opacity = s.y > 30 && y < endY + 160 ? 1 : 0;
+      layer.style.opacity = y < endY + 400 ? 1 : 0;
+    }
     if (near > -1 && near !== lastAnchor && bounce > 0.92) {
       lastAnchor = near;
       if (!reduce) { const r = document.createElement('div'); r.className = 'ring'; r.style.left = anchors[near].x + 'px'; r.style.top = anchors[near].y + 'px'; main.appendChild(r); setTimeout(() => r.remove(), 1100); }
@@ -84,6 +103,8 @@
   let rt = 0; const rebuild = () => { clearTimeout(rt); rt = setTimeout(buildLine, 150); };
   addEventListener('resize', rebuild); addEventListener('load', buildLine);
   if ('ResizeObserver' in window && main) new ResizeObserver(rebuild).observe(main);
+  const rackEl = $('#rack'); if (rackEl) rackEl.addEventListener('scroll', rebuild, { passive: true });
+  const tImg = $('#ballTarget'); if (tImg && !tImg.complete) tImg.addEventListener('load', rebuild);
   buildLine();
   /* Fenster auch ohne Ball öffnen, wenn sichtbar */
   const wio = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .55) e.target.classList.add('is-open'); }), { threshold: [.55] });
