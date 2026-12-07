@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Startseite (Bühne) = Kopf + story_body + Footer + Banner + Skripte."""
 import os
-B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=f'{B}/tools'; V='15'
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=f'{B}/tools'; V='16'
 head=f'''<!doctype html>
 <html lang="de">
 <head>

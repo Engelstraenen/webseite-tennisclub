@@ -1,5 +1,5 @@
 /* Clubhaus als Geschichte: Lauf-Film → Küche → Teller → Terrasse → Tisch → Vorbestellen → Abend */
-.cs-stage{position:relative;height:440svh;background:#1d2420}
+.cs-stage{position:relative;height:760svh;background:#1d2420}
 .cs-pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .cs-film{position:absolute;inset:0;will-change:transform,clip-path}
 .cs-film picture{position:absolute;inset:0}
@@ -80,7 +80,7 @@
   .cs-events{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .cs-stage{height:330svh}
+  .cs-stage{height:640svh}
   #c1 img{object-position:40% 50%}
   #c2 img{object-position:46% 50%}
   .cs-beat,.cs-beat--r{left:var(--pad);right:var(--pad);text-align:left;max-width:none}

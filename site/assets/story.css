@@ -164,3 +164,5 @@ a.it:hover,a.it:focus-visible{transform:translateY(-6px);box-shadow:0 24px 50px 
 a.it .add{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border-radius:999px;background:var(--or);color:var(--on-or);font-weight:700;font-size:14px}
 a.plan{display:block;cursor:pointer}
 a.plan .court.free:hover rect.base{fill:#5c9b68}
+/* Handy: Ballbahn läuft rechts (Film schwenkt mit), Tempo nach links, IN neben den Aufsprung */
+@media (max-width:759px){#tSpeed{left:5%!important;top:13%!important}#tIn{left:62%!important;top:63%!important}}

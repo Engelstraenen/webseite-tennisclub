@@ -19,6 +19,9 @@
   function arm(f) { if (f.set) return; f.set = true; f.v.src = mob() ? f.v.dataset.m : f.v.dataset.d; f.v.preload = 'auto'; f.v.addEventListener('loadeddata', () => f.el.classList.add('has-video'), { once: true }); f.v.load(); }
   function scrub(f, t) { const v = f.v; if (v.readyState >= 2 && v.duration) { const tt = t * (v.duration - 0.05); if (Math.abs(v.currentTime - tt) > 0.03) v.currentTime = tt; } }
   arm(films[0]);
+  /* Küchenfilm gleich nach dem Lauf-Film laden, nicht erst kurz vor dem Kapitel (sonst Standbild statt Film) */
+  films[0].v.addEventListener('loadeddata', () => setTimeout(() => arm(films[1]), 300), { once: true });
+  setTimeout(() => arm(films[1]), 2500);
   /* Aktion ab der ersten Sekunde: der Film läuft beim Laden kurz von selbst an */
   const t0 = performance.now();
   const beats = $$('.cs-beat');
@@ -28,14 +31,14 @@
   function frame() {
     const intro = clamp((performance.now() - t0 - 400) / 1800) * .16;
     const [f1, f2] = films;
-    scrub(f1, Math.max(intro, seg(p, 0, .44)));
-    if (p > .25) arm(f2);
-    const o = io(seg(p, .4, .52));
+    scrub(f1, Math.max(intro, seg(p, 0, .3)));
+    if (p > .05) arm(f2);
+    const o = io(seg(p, .27, .36));
     f1.el.style.transform = `scale(${1 + o * .5})`; f1.el.style.transformOrigin = '62% 42%';
-    f1.el.style.visibility = p < .53 ? 'visible' : 'hidden';
-    f2.el.style.clipPath = p >= .52 ? 'none' : `circle(${(o * 150).toFixed(1)}% at 62% 42%)`;
-    f2.el.style.visibility = p > .4 ? 'visible' : 'hidden';
-    scrub(f2, seg(p, .46, .96));
+    f1.el.style.visibility = p < .37 ? 'visible' : 'hidden';
+    f2.el.style.clipPath = p >= .36 ? 'none' : `circle(${(o * 150).toFixed(1)}% at 62% 42%)`;
+    f2.el.style.visibility = p > .27 ? 'visible' : 'hidden';
+    scrub(f2, seg(p, .32, .95));
     const z = io(seg(p, .9, 1)); f2.el.style.transform = `scale(${1 + z * .35})`; f2.el.style.transformOrigin = '48% 72%';
     beats.forEach(el => el.classList.toggle('is-on', p >= +el.dataset.a && p < +el.dataset.b));
     $('#csProg').style.width = (p * 100).toFixed(1) + '%';

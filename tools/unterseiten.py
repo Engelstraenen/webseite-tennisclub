@@ -6,7 +6,7 @@ S = f'{B}/site'
 idx = open(f'{S}/index.html', encoding='utf-8').read()
 footer = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#start"', 'href="index.html"').replace('href="#bewertungen"', 'href="index.html#bewertungen"')
 consent = re.search(r'<div class="consent".*?</div>\n<div class="toast"[^>]*></div>', idx, re.S).group(0)
-V = '?v=15'
+V = '?v=16'
 
 def head(title, desc):
     return f'''<!doctype html>
