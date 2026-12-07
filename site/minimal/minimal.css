@@ -4,7 +4,7 @@
   --or:#2e5a44; --or-rgb:46,90,68; --on-or:#f8f5ee; --or-soft:#e1e8e0; --ball:#dfe36a;
   --f-display:'Unbounded',system-ui,sans-serif; --f-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
-  --pad:clamp(20px,5.2vw,80px); --max:1240px;
+  --pad:clamp(20px,5.2vw,80px); --max:1680px;
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:clamp(72px,10vw,144px);
 }
 *{box-sizing:border-box}
@@ -59,16 +59,26 @@ a:hover .arrow{transform:translateX(4px)}
 .link:hover{color:var(--or)}
 
 /* ---------- Hero ---------- */
-.hero{padding:clamp(40px,7vw,96px) 0 0}
-.hero__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:end}
+.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#2b3b2f;color:#fff}
+.hero__img{position:absolute;inset:0;margin:0}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:settle 1.6s var(--ease) both}
+.hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,28,21,.62) 0%,rgba(18,28,21,.28) 42%,rgba(18,28,21,0) 70%),linear-gradient(0deg,rgba(18,28,21,.55) 0%,rgba(18,28,21,0) 45%)}
+.hero__in{position:relative;width:100%;padding-bottom:clamp(40px,7vh,88px);padding-top:120px}
+.hero__text{max-width:620px}
+.hero .hero__kick{color:var(--ball)}
+.hero h1{color:#fff;font-size:clamp(44px,min(8.6vw,12.5svh),128px)}
+.hero h1 em{color:var(--ball)}
+.hero .lead{color:rgba(255,255,255,.88)}
+.hero .btn:not(.btn--solid){border-color:rgba(255,255,255,.8);color:#fff}
+.hero .btn:not(.btn--solid):hover{background:#fff;color:var(--ink)}
+.hero .btn--solid{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.hero .btn--solid:hover{background:#fff;border-color:#fff;color:var(--ink)}
+@keyframes settle{from{transform:scale(1.04)}to{transform:none}}
 .hero__kick{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:var(--s3)}
 .hero h1{animation:rise .9s var(--ease) .08s both}
 .hero h1 span{display:block}
 .hero .lead{margin-top:var(--s4);animation:rise .9s var(--ease) .2s both}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4);animation:rise .9s var(--ease) .3s both}
-.hero__img{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/5;background:#cfd8c8}
-.hero__img img{width:100%;height:100%;object-fit:cover}
-.hero__img figcaption{position:absolute;left:16px;bottom:14px;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:clamp(48px,7vw,96px)}
@@ -205,7 +215,6 @@ a:hover .arrow{transform:translateX(4px)}
   .nav-open{overflow:hidden}
   .hero__grid,.body,.body--flip,.ch__head,.coaches li,.duo{grid-template-columns:1fr}
   .body--flip .pic{order:0}
-  .hero__img{aspect-ratio:4/5;max-height:78svh}
   .ch__no{padding-top:0}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(3){border-left:0;padding-left:0}
@@ -215,9 +224,12 @@ a:hover .arrow{transform:translateX(4px)}
 @media (max-width:640px){
   body{font-size:16px}
   .top__in{height:60px}
+  .hero{min-height:calc(100svh - 60px)}
+  .hero__img img{object-position:50% 40%}
+  .hero__img::after{background:linear-gradient(0deg,rgba(18,28,21,.78) 0%,rgba(18,28,21,.45) 38%,rgba(18,28,21,0) 62%)}
+  .hero__in{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
   .nav{inset:60px 0 0 0}
   html{scroll-padding-top:72px}
-  .hero{padding-top:28px}
   .hero__cta .btn{flex:1 1 100%}
   .facts div{padding:18px 12px 18px 0}
   .facts div+div{padding-left:12px}
@@ -232,6 +244,9 @@ a:hover .arrow{transform:translateX(4px)}
   .rows li{grid-template-columns:minmax(0,1fr) auto}
 }
 @media (max-height:500px) and (orientation:landscape){
-  .hero__img{aspect-ratio:16/9;max-height:none}
+  .hero{min-height:100svh}
+  .hero__in{padding-top:28px;padding-bottom:20px}
+  .hero__text{max-width:460px}
+  .hero h1{font-size:40px}.hero .lead{display:none}.hero__cta{margin-top:16px}
   .pic img{aspect-ratio:21/9}
 }
