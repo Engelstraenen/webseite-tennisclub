@@ -13,7 +13,8 @@ head=f'''<!doctype html>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="https://engelstraenen.github.io/kreidelinie-app/manifest.webmanifest">
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/aufschlag-v1-2048.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/aufschlag-v1-2048.webp" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/aufschlag-poster-m.webp?v=17" media="(max-width:759px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts2.css?v={V}">
 <link rel="stylesheet" href="assets/style.css?v={V}">
 <link rel="stylesheet" href="assets/story.css?v={V}">
