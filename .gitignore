@@ -6,3 +6,4 @@ vorschau/
 .claude/settings.local.json
 site/assets/img/.cache.json
 __pycache__/
+kreidelinie-app/

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Startseite (Bühne) = Kopf + story_body + Footer + Banner + Skripte."""
 import os
-B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=f'{B}/tools'; V='14'
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=f'{B}/tools'; V='15'
 head=f'''<!doctype html>
 <html lang="de">
 <head>
@@ -11,7 +11,7 @@ head=f'''<!doctype html>
 <meta name="description" content="Demo eines fiktiven Tennisvereins: Plätze online buchen – auch als Gast –, Probetraining, Verleih, Clubhaus und Club-App.">
 <meta name="theme-color" content="#2e5a44"><meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="manifest" href="https://engelstraenen.github.io/kreidelinie-app/manifest.webmanifest">
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/aufschlag-v1-2048.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts2.css?v={V}">

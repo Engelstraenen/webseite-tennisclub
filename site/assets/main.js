@@ -125,6 +125,10 @@
     tio.observe(csvg);
   }
 
+  /* ---------- Buchungen für die Club-App (gleiche Herkunft engelstraenen.github.io) ---------- */
+  const tkSave = (b) => { try { const L = JSON.parse(localStorage.getItem('tk-bookings') || '[]'); L.push(Object.assign({ id: 'w' + Date.now(), src: 'web', ts: Date.now() }, b)); localStorage.setItem('tk-bookings', JSON.stringify(L)); } catch (e) {} };
+  const tkIso = (d) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+
   /* ---------- Buchung ---------- */
   const bookForm = $('#bookForm');
   if (bookForm) {
@@ -168,6 +172,7 @@
       $('#bOkTxt').textContent = `Platz ${state.court} · ${state.hour}:00 Uhr · ${$('#bSum').textContent}${rent.length ? ' · Verleih: ' + rent.join(', ') + ' (am Tresen)' : ''} (Demo)`;
       $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check,.rent', bookForm).forEach(x => x.style.display = 'none');
       $('#bookOk').classList.add('is-on');
+      tkSave({ type: 'platz', date: tkIso(state.day), hour: state.hour, court: state.court, who: state.who, mates: [], rent, sum: (state.who === 'gast' ? 20 : 0) + $$('.rent__row', bookForm).reduce((x, r) => x + (+$('output', r).textContent) * (+r.dataset.p), 0), code });
       if ($('#bTable')?.checked && window.TK_afterMatch) { window.TK_afterMatch(state.court, state.hour); $('#bOkTxt').textContent += ' · Terrassentisch vorgemerkt'; }
     });
     $('#bAgain').addEventListener('click', () => { $$('.days,.heat,.heat-legend,#slotTxt,.courts,.seg,.field,.book__sum,.demo-note,.check,.rent', bookForm).forEach(x => x.style.display = ''); $('#bookOk').classList.remove('is-on'); state.court = null; render(); });
@@ -300,7 +305,7 @@
     $$('#menu .dish').forEach(d => { const k = d.dataset.dish, p = +d.dataset.price, [mi, pl] = $$('button', d), out = $('output', d); order[k] = { n: 0, p }; mi.addEventListener('click', () => { order[k].n = Math.max(0, order[k].n - 1); out.textContent = order[k].n; renderT(); }); pl.addEventListener('click', () => { order[k].n = Math.min(9, order[k].n + 1); out.textContent = order[k].n; renderT(); toast(`${k} zur Vorbestellung`); }); });
     $$('#drinks button').forEach(b => { const k = b.dataset.drink; order[k] = { n: 0, p: +b.dataset.price }; b.setAttribute('aria-pressed', false); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); order[k].n = on ? +$('#tPers').value : 0; renderT(); }); });
     $('#tPers').addEventListener('change', () => { $$('#drinks button[aria-pressed=true]').forEach(b => { order[b.dataset.drink].n = +$('#tPers').value; }); renderT(); });
-    tf.addEventListener('submit', e => { e.preventDefault(); if (tf.website.value) return; if (!sel) { toast('Bitte zuerst einen Tisch im Plan antippen'); return; } $('#tNoticeTxt').textContent = `Tisch ${sel} · ${tTime.value} Uhr · ${$('#tPers').value} Personen${Object.values(order).some(v => v.n) ? ' · Vorbestellung steht bereit' : ''} (Demo)`; $('#tNotice').classList.add('is-on'); });
+    tf.addEventListener('submit', e => { e.preventDefault(); if (tf.website.value) return; if (!sel) { toast('Bitte zuerst einen Tisch im Plan antippen'); return; } $('#tNoticeTxt').textContent = `Tisch ${sel} · ${tTime.value} Uhr · ${$('#tPers').value} Personen${Object.values(order).some(v => v.n) ? ' · Vorbestellung steht bereit' : ''} (Demo)`; $('#tNotice').classList.add('is-on'); const it = Object.entries(order).filter(([, v]) => v.n > 0); tkSave({ type: 'tisch', date: tkIso(0), time: tTime.value, table: sel, pers: +$('#tPers').value, order: it.map(([k, v]) => [k, v.n, v.p]), sum: it.reduce((x, [, v]) => x + v.n * v.p, 0) }); });
     /* Kopplung mit der Platzbuchung */
     window.TK_afterMatch = (court, hour) => { const t = `${Math.min(21, hour + 1)}:00`; tTime.value = t; $('#tMatch').textContent = `Dein Platz ${court} endet um ${hour + 1}:00 Uhr – Tisch ab ${t} vorgemerkt.`; if (!sel) sel = [1, 2, 3, 4].find(n => !busyT(n)) || null; renderT(); };
     $$('[data-table]').forEach(a => a.addEventListener('click', () => { sel = +a.dataset.table; renderT(); }));
