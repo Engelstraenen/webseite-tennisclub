@@ -41,6 +41,7 @@ Inspiration → 3 Storyboards (Bilder) → Eugens Wahl → 1:1 bauen (Seite + PW
 - Demo-Bewertungen sichtbar als Beispiel markieren, keine „Redesign-Konzept“-Kennzeichnung (fiktiver Club).
 
 ## 9. Entschieden
+- 08.12.2026: Projekt abgeschlossen. Zwei Fassungen live: Technik `/` und Minimal `/minimal/` (Vollbild-Hero, Build `tools/build_minimal.py`).
 - 01.12.2026: Storyboard „Mix 2“ = Konzept 1 (Ball/Aufsprung-Fenster) + Konzept 2 (Linien als Navigation) auf grünem Allwetterplatz, Leinen #f1ece2 + Flaschengrün #2e5a44. NIRGENDS ROT (kein Sandplatz, keine roten Bälle/Akzente).
 - 01.12.2026: Alles aus den übrigen Storyboards rein (Ein-Samstag-Tagesleiste + Heatmap, Gäste am Tor, Platzpflege, Feierabend-Doppel, Live-Ergebnisse).
 - 01.12.2026: Gastro = Gastro 3 (Terrasse als Platzplan, Events mit Fotos) + aus Gastro 2 (Tisch nach dem Match mit der Platzbuchung koppeln, Vorbestellung, Push „Tisch bereit“). Gastro 1 (Anzeigetafel-Karte) verworfen.
